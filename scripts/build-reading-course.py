@@ -185,13 +185,14 @@ for book, letter, desc in BOOKS_IN_ORDER:
         pod = POD.get(lid)
         src = (SERIES[letter] + " " + pod[0]) if pod else ("%s of the audiobook" % part)
         act = tryit or "Pick the one line of this chapter you’d act on, and do it tomorrow."
-        # the brief: listen first, then the work; a chapter that carries a product lesson asks you to use it on your idea
-        if ap:
+        # the brief: listen first, then the work. A chapter with questions is answered, not written (its worked example on your
+        # idea stays in the map); a chapter that carries a product lesson and has no questions asks you to use it on your idea
+        if QUIZ.get(lid):
+            task = ("Listen to %s, with the map below in mind, then answer %d quick questions. Nothing to write." % (src, len(QUIZ[lid])))
+        elif ap:
             do, judge = (ap["task"].split(" Judge: ", 1) + [""])[:2]
             task = ("Listen to %s, pausing to say each idea back. Then, from memory: %s End with one action for tomorrow, as ‘After I …, I will …’." % (src, do)
                     + (" Judge: " + judge if judge else ""))
-        elif QUIZ.get(lid):
-            task = ("Listen to %s, with the map in mind. Then answer %d quick questions on it. Nothing to write." % (src, len(QUIZ[lid])))
         else:
             task = ("Before you press play, guess what this part says about ‘%s’. Listen to %s, pausing to say each idea back. Then, from memory, write the idea in your own words and one action for tomorrow, as ‘After I …, I will …’. Judge: which line of it would change what you do this week?" % (title, src))
         terms = [it[0].rstrip(".") for w in walk for it in w.get("l", []) if isinstance(it, list)][:5]   # the note's key terms, in bold
@@ -208,8 +209,8 @@ for book, letter, desc in BOOKS_IN_ORDER:
         lw.append({"h": "Your turn: %s" % part, "p": (["Play %s, with the map above in mind. Then say the idea in one line." % src,
                                                       "It’s free in Alex Hormozi’s podcast, The Game, on Spotify or any podcast app: search “%s Part %s”." % (SERIES[letter], pod[1])] if pod else
                                                      ["Play %s, %s, in the audiobook, with the map above in mind. Then say the idea in one line." % (book, part)]) + [
-                                                     ("Next, use it on your idea: Intensity Applied, or whichever idea you’d most like to build." if ap else
-                                                      ("Then answer the %d questions in step 2." % len(QUIZ[lid])) if QUIZ.get(lid) else act + " Write it as ‘After I …, I will …’, small enough to do in two minutes.")]})
+                                                     (("Then answer the %d questions in step 2." % len(QUIZ[lid])) if QUIZ.get(lid) else
+                                                      "Next, use it on your idea: Intensity Applied, or whichever idea you’d most like to build." if ap else act + " Write it as ‘After I …, I will …’, small enough to do in two minutes.")]})
         key = (ap["key"] if ap else []) + [{"t": "The chapter in short", "l": pts[:6] or [teach]}] + ([{"t": "The idea worth keeping", "l": [idea]}] if idea else [])
         les = dict(id=lid, rung=book, stage_name=meta.get("part", "") or ("Note %d" % n), concept=title, estimateMin=30, teach=teach, task=task, co=book, rev=book,
                    walk=lw, key=key,

@@ -1,6 +1,6 @@
 // a book chapter with questions (Atomic Habits): listen with the map, then answer 3 multiple-choice questions; the score is
 // the grade (all right: nailed, back in about 10 days; any wrong: shaky, back in about 3), and the revisit asks them again.
-// Books without questions keep the old four steps.
+// Zero to One and the Hormozi books have questions too; books without them keep the old four steps.
 import { launch, openPage, check, summary, noHScroll } from "./harness.mjs";
 import fs from "fs";
 const QUIZ = JSON.parse(fs.readFileSync(new URL("../scripts/book-quiz.json", import.meta.url), "utf8"));
@@ -8,8 +8,8 @@ const browser = await launch();
 const T = new Date(2026, 10, 27, 19, 30).getTime();
 const txt = (p, s) => p.$eval(s, e => e.innerText.replace(/\s+/g, " ").trim()).catch(() => "");
 const fire = async (page, action, gid, lid) => { await page.evaluate(({ action, gid, lid }) => { const b = document.createElement("button"); b.setAttribute("data-action", action); b.setAttribute("data-id", gid); b.setAttribute("data-lid", lid); document.getElementById("root").appendChild(b); b.click(); }, { action, gid, lid }); await page.clock.runFor(80); };
-const pick = async (page, i, right) => {   // pick question i's right answer, or the first wrong one, by its text
-  const want = QUIZ.A01[i].o[0];
+const pick = async (page, i, right, lid = "A01") => {   // pick question i's right answer, or the first wrong one, by its text
+  const want = QUIZ[lid][i].o[0];
   const opts = await page.$$(`.qz-q:nth-child(${i + 1}) .qz-o`);
   for (const o of opts) { const t = (await o.innerText()).trim(); if ((t === want) === right) { await o.click(); await page.clock.runFor(40); return t; } }
 };
@@ -21,7 +21,7 @@ const saved = page => page.evaluate(() => { const h = window.__pub[window.__pub.
   check("Lessons card: listen, then 3 questions, one sitting", /listen to the chapter with its map, then 3 quick questions/i.test(card) && /3 questions answered\. Nothing to write/.test(card) && /One sitting/.test(card), card);
   await fire(page, "cur-start", "goal_read", "A01");
   const brief = await txt(page, ".ses-brief");
-  check("the brief: listen to the part, then 3 questions, nothing to write", /Listen to Intro–Ch\. 1 of the audiobook with the map below in mind, then answer 3 quick questions\. Nothing to write\./.test(brief), brief);
+  check("the brief: listen to the part, then 3 questions, nothing to write", /Listen to Intro–Ch\. 1 of the audiobook, with the map below in mind, then answer 3 quick questions\. Nothing to write\./.test(brief), brief);
   check("two steps: Listen, Questions", (await page.$$eval(".ses-quiz .ses-pill", es => es.map(e => e.innerText.trim()))).join("|") === "1 Listen|2 Questions");
   check("step 1 has the chapter's map", /The map, before you press play/.test(await txt(page, ".ses-quiz")) && !(await page.$("#ses-guess")) && !(await page.$("#ses-answer")));
   await page.click('.qz-btns [data-action="ses-stage"][data-i="1"]'); await page.clock.runFor(40);
@@ -64,6 +64,24 @@ const saved = page => page.evaluate(() => { const h = window.__pub[window.__pub.
   const c2 = await saved(page);
   check("nailed twice: it's yours, no more revisits", c2 && !(c2.rev && c2.rev.A01) && c2.revPassed && c2.revPassed.A01, JSON.stringify(c2 && { rev: c2.rev, passed: c2.revPassed }));
   check("no errors (nailed and revisit)", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
+{ // Zero to One and the three Hormozi books: one chapter of each, all right, nailed
+  const { page, errors, ctx } = await openPage(browser, { width: 402, time: T });
+  for (const lid of ["Z03", "O04", "G07", "W05"]) {
+    await fire(page, "cur-start", "goal_read", lid);
+    const brief = await txt(page, ".ses-brief");
+    check(`${lid}: listen, then 3 questions`, !!(await page.$(".ses-quiz")) && /then answer 3 quick questions\. Nothing to write\./.test(brief), brief.slice(0, 200));
+    await page.click('.qz-btns [data-action="ses-stage"][data-i="1"]'); await page.clock.runFor(40);
+    check(`${lid}: its own questions`, (await page.$$(".qz-q")).length === 3 && (await txt(page, ".qz-q:nth-child(1) .qz-t")) === QUIZ[lid][0].q);
+    for (const i of [0, 1, 2]) await pick(page, i, true, lid);
+    check(`${lid}: 3 of 3 right`, /3 of 3 right/.test(await txt(page, ".qz-end")));
+    await page.click(".qz-end .btn"); await page.clock.runFor(200);
+    const c = await saved(page);
+    check(`${lid}: done, back in about 10 days`, c && c.done && c.done[lid] && c.rev && c.rev[lid] && c.rev[lid].kind === "nailed", JSON.stringify(c && c.rev));
+  }
+  check("no sideways scroll (other books)", await noHScroll(page));
+  check("no errors (other books)", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
 { // a book without questions keeps its four steps

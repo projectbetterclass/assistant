@@ -1,5 +1,6 @@
 // the books as daily sittings: the home card, a chapter sitting, tomorrow's action, and "did you do it?" at the next one.
-// Atomic Habits is a chapter with questions (its own test: quizcheck.mjs); the other books keep the four steps and the action.
+// Atomic Habits, Zero to One and the three Hormozi books are chapters with questions (their own test: quizcheck.mjs); Eat That Frog!,
+// Babylon and The Mom Test keep the four steps and the action.
 import { launch, openPage, check, summary, noHScroll, lastPub, toStep } from "./harness.mjs";
 const browser = await launch();
 const start = async (page, lid) => { await page.evaluate(lid => { const b = document.createElement("button"); b.setAttribute("data-action", "cur-start"); b.setAttribute("data-id", "goal_read"); b.setAttribute("data-lid", lid); document.getElementById("root").appendChild(b); b.click(); }, lid); await page.clock.runFor(80); };
@@ -53,15 +54,21 @@ for (const w of [402, 900]) {
   await page.click(".walk-fold > summary"); await page.clock.runFor(30);
   check(`${w} the note opens`, (await page.$eval(".walk-fold", d => d.open)) && /The idea worth keeping/.test(await txt(page, ".walk-fold")));
   await page.click('[data-action="stop"]').catch(() => {}); await page.clock.runFor(60);
-  // a Zero to One chapter that used to be a Building products lesson: use it on your idea
+  // a Zero to One chapter that used to be a Building products lesson: now listen, then 3 questions; its worked example stays in the map
   await start(page, "Z01");
-  const zb = await txt(page, ".ses-brief");
-  check(`${w} Z01 asks you to use it on your idea`, /Listen to Preface–Ch\. 2/.test(zb) && /0-to-1 or a 1-to-n idea/.test(zb), zb.slice(0, 300));
+  const zb = await txt(page, ".ses-brief"), zw = await txt(page, ".ses-quiz .ses-walk");
+  check(`${w} Z01 is listen, then 3 questions`, /Listen to Preface–Ch\. 2 of the audiobook, with the map below in mind, then answer 3 quick questions\. Nothing to write\./.test(zb) && !!(await page.$(".ses-quiz")), zb.slice(0, 300));
+  check(`${w} Z01's map keeps the worked example on your idea`, /Worked: an app like Intensity Applied/.test(zw) && !/\bP\d\d\b/.test(zw), zw.slice(-300));
+  await page.click('[data-action="ses-stop"]').catch(() => {}); await page.clock.runFor(60);
+  // a Mom Test chapter (no questions yet) still asks you to use it on your idea
+  await start(page, "M01");
+  const mb = await txt(page, ".ses-brief");
+  check(`${w} M01 asks you to use it on your idea`, /Listen to Ch\. 1/.test(mb) && /three bad questions and three good ones/.test(mb), mb.slice(0, 300));
   await toStep(page, 1);
-  const zw = await txt(page, ".ses-walk");
-  check(`${w} Z01 carries the worked example`, /Worked: an app like Intensity Applied/.test(zw) && !/\bP\d\d\b/.test(zw), zw.slice(-300));
+  const mw = await txt(page, ".ses-walk");
+  check(`${w} M01 carries the worked example`, /Worked: Fastlane/.test(mw) && !/\bP\d\d\b/.test(mw), mw.slice(-300));
   await toStep(page, 3);
-  check(`${w} Z01 check: a good answer, then the chapter`, /A good answer looks like/i.test(await txt(page, ".ses .hkey")) && /The chapter in short/i.test(await txt(page, ".ses .hkey")));
+  check(`${w} M01 check: a good answer, then the chapter`, /A good answer looks like/i.test(await txt(page, ".ses .hkey")) && /The chapter in short/i.test(await txt(page, ".ses .hkey")));
   check(`${w} no sideways scroll (listening)`, await noHScroll(page));
   check(`${w} no errors (listening)`, errors.length === 0, errors.join(" | "));
   await ctx.close();
@@ -88,8 +95,7 @@ for (const w of [402, 900]) {
 {
   const { page, errors, ctx } = await openPage(browser, { width: 402, time: new Date(2026, 10, 18, 18, 30).getTime() });
   await start(page, "O02");
-  check("O02 names the podcast part", /Listen to \$100M Offers Audiobook Part 2 \(episode 580\), from 16:37 to 42:18/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 300));
-  await toStep(page, 1);
+  check("O02 names the podcast part, then 3 questions", /Listen to \$100M Offers Audiobook Part 2 \(episode 580\), from 16:37 to 42:18, with the map below in mind, then answer 3 quick questions/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 300));
   check("O02 says where to find it", /search “\$100M Offers Audiobook Part 2”/.test(await txt(page, ".ses-walk")), (await txt(page, ".ses-walk")).slice(-300));
   check("no errors (Offers)", errors.length === 0, errors.join(" | "));
   await ctx.close();
@@ -109,8 +115,7 @@ for (const w of [402, 900]) {
 {
   const { page, errors, ctx } = await openPage(browser, { width: 402, time: new Date(2026, 10, 18, 18, 30).getTime() });
   await start(page, "G03");
-  check("G03 names its podcast part", /Listen to \$100M Leads Audiobook Part 3 \(episode 588\)/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 300));
-  await toStep(page, 1);
+  check("G03 names its podcast part, then 3 questions", /Listen to \$100M Leads Audiobook Part 3 \(episode 588\), with the map below in mind, then answer 3 quick questions/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 300));
   const gw = await txt(page, ".ses-walk");
   check("G03 map and where to find it", /Warm outreach in ten steps/.test(gw) && /search “\$100M Leads Audiobook Part 3”/.test(gw), gw.slice(0, 300));
   check("no errors (Leads)", errors.length === 0, errors.join(" | "));
@@ -120,8 +125,7 @@ for (const w of [402, 900]) {
 {
   const { page, errors, ctx } = await openPage(browser, { width: 402, time: new Date(2026, 10, 18, 18, 30).getTime() });
   await start(page, "W04");
-  check("W04 names its podcast part", /Listen to \$100M Money Models Audiobook Part 5 \(episode 942\)/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 300));
-  await toStep(page, 1);
+  check("W04 names its podcast part, then 3 questions", /Listen to \$100M Money Models Audiobook Part 5 \(episode 942\), with the map below in mind, then answer 3 quick questions/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 300));
   const ww = await txt(page, ".ses-walk");
   check("W04 map and where to find it", /Why upsells make the money/.test(ww) && /search “\$100M Money Models Audiobook Part 5”/.test(ww), ww.slice(0, 300));
   check("no errors (Money Models)", errors.length === 0, errors.join(" | "));

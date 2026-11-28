@@ -80,13 +80,22 @@ for (const gid of GOALS) {
     await page.evaluate(({ gid, lid }) => { const b = document.createElement("button"); b.setAttribute("data-action", "cur-start"); b.setAttribute("data-id", gid); b.setAttribute("data-lid", lid); document.getElementById("root").appendChild(b); b.click(); }, { gid, lid });
     await page.clock.runFor(80);
     if (!(await page.$(".now-active .ses"))) { L.flags.push("sitting doesn't open"); out.lessons.push(L); await o.ctx.close(); continue; }
-    await page.click('.ses-pills [data-action=ses-stage][data-i="1"]'); await page.clock.runFor(40);
+    if (await page.$(".now-active .ses-quiz")) {   // a book chapter with questions: listen with the map, then the questions
+      await clickCards(page, ".now-active .ses", "Listen", L, out.docs);
+      await page.click('.qz-btns [data-action=ses-stage][data-i="1"]'); await page.clock.runFor(40);
+      const nq = (await page.$$(".qz-q")).length;
+      L.clicked.push("Questions: " + nq);
+      if (nq !== 3) L.flags.push("expected 3 questions, got " + nq);
+      if (errors.length) L.flags.push("errors (sitting): " + errors.join(" | "));
+      out.lessons.push(L); await o.ctx.close(); continue;
+    }
+    await page.click('.ses-pills [data-action=ses-stage][data-i="1"]', { timeout: 2000 }).catch(() => L.clicked.push("no step 1 in this sitting")); await page.clock.runFor(40);
     const more = await page.$("details.ses-more");
     if (more) { await page.$eval("details.ses-more", e => e.open = true); L.clicked.push("Learn: Want more opened"); }
     await clickCards(page, ".now-active .ses", "Learn", L, out.docs);
-    await page.click('.ses-pills [data-action=ses-stage][data-i="3"]'); await page.clock.runFor(40);
+    await page.click('.ses-pills [data-action=ses-stage][data-i="3"]', { timeout: 2000 }).catch(() => L.clicked.push("no step 3 in this sitting")); await page.clock.runFor(40);
     await clickCards(page, ".now-active .ses", "Check", L, out.docs);
-    await page.click('.ses-pills [data-action=ses-stage][data-i="1"]'); await page.clock.runFor(40);
+    await page.click('.ses-pills [data-action=ses-stage][data-i="1"]', { timeout: 2000 }).catch(() => L.clicked.push("no step 1 in this sitting")); await page.clock.runFor(40);
     const res = await clickCall(page, ".now-active .ses", "Learn", L, out.calls);
     if (res) {   // the call button took you to the goal page: can you get back to your sitting?
       const back = await page.$('[data-action=set-view][data-view="lessons"]');

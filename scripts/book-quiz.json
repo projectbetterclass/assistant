@@ -34,5 +34,165 @@
     {"q": "Michael Phelps and Hicham El Guerrouj are very different heights. What do they share?", "o": ["The same leg length: they wear the same inseam", "The same training schedule", "The same body weight"], "why": "Phelps has short legs and a long torso, ideal for swimming. Genes don't decide your destiny, but they decide where you have an edge."},
     {"q": "The Goldilocks rule says motivation peaks when a task is…", "o": ["…right at the edge of your current ability", "…easy enough to do without thinking", "…as hard as you can possibly manage"], "why": "Not too easy, not too hard: too easy is boring, too hard is discouraging."},
     {"q": "According to Clear, the greatest threat to success is…", "o": ["…boredom", "…failure", "…a lack of talent"], "why": "Professionals stick to the schedule; amateurs let life get in the way. Learn to love doing the same thing again."}
+  ],
+  "Z01": [
+    {"q": "Thiel's question for spotting a new idea is:", "o": ["What important truth do very few people agree with you on?", "What would you pay for that doesn't exist yet?", "Which big market is growing fastest right now?"], "why": "A good answer has the shape “most people believe X, but the truth is the opposite of X”. It's hard, and that's the point."},
+    {"q": "After the dot-com crash, Silicon Valley learned “improve on the competition”. What does Thiel say instead?", "o": ["Competitive markets destroy profits", "Copy the leader, then beat it on price", "Ignore rivals and focus only on product"], "why": "He turns all four lessons of 2000 round: be bold, make a plan, avoid competition, and take sales as seriously as product."},
+    {"q": "An app for lifters who want to build muscle, like Intensity Applied, is:", "o": ["1 to n: training apps exist, so the work is finding the gap", "0 to 1: nobody has tracked training in an app before", "Neither: an app isn't technology in Thiel's sense"], "why": "Most first products are 1 to n, and that's fine. Know it, and find a group the big apps serve badly. Thiel counts any new and better way of doing things as technology."}
+  ],
+  "Z02": [
+    {"q": "In 2012 US airlines took in about three times Google's revenue. Why was Google worth far more?", "o": ["It kept a much bigger share of the value as profit", "It had more customers than all the airlines together", "It was growing faster than the airlines that year"], "why": "Airlines made about 37 cents a passenger; Google kept 21% of its revenue. Creating value isn't the same as keeping it."},
+    {"q": "A restaurant calls itself “the only British food restaurant in Palo Alto”. What's Thiel's point?", "o": ["Firms in fierce competition shrink their market to sound unique", "A narrow niche like that is a real monopoly", "Monopolies like to boast about how dominant they are"], "why": "Competitors define their market as a tiny intersection. Monopolies do the opposite: “we're one small player in a huge market”."},
+    {"q": "What did PayPal and Elon Musk's X.com do after fighting hard in 1999?", "o": ["They merged, which saved them both", "PayPal bought X.com's customers cheaply", "They split the market between them by country"], "why": "Rivals obsess over each other and both lose. Thiel's lesson: if you can't beat a rival, it may be better to merge."}
+  ],
+  "Z03": [
+    {"q": "How much better than the closest substitute should proprietary technology be?", "o": ["At least ten times better in some important way", "About twice as good, at a similar price", "Just noticeably better, but cheaper"], "why": "A small improvement looks like more of the same. Ten times better is what makes it stand out and keeps it ahead."},
+    {"q": "Why does Thiel say the last mover beats the first?", "o": ["Most of a company's value is the cash it makes far in the future", "Late entrants can copy the leader's product for less", "First movers always run out of money before they profit"], "why": "A business is worth all its future cash, so ask whether it will still be here in ten years, not whether it grows this year."},
+    {"q": "How did PayPal start?", "o": ["With eBay's power sellers, then the rest of eBay", "With every shop that took payments online", "By taking on the big banks head-on"], "why": "Start with a market small enough to own, then widen in circles. Don't “disrupt”: picking a fight with big incumbents invites them to crush you."}
+  ],
+  "Z04": [
+    {"q": "In Thiel's grid, a culture that expects things to get better but makes no plan for how is:", "o": ["Indefinite optimism", "Definite optimism", "Indefinite pessimism"], "why": "Indefinite optimists keep their options open and hope. Thiel says it leads to diversified mediocrity; definite optimists plan and build."},
+    {"q": "The “well-rounded” student who does a bit of everything is Thiel's example of:", "o": ["Keeping options open instead of committing", "The best way to find what you're good at", "Definite thinking about the future"], "why": "Lots of options, no conviction. He'd rather you were excellent at one thing than average at many."},
+    {"q": "What does the power law mean for a good venture fund?", "o": ["Its best investment often returns more than all the others combined", "Its returns are spread fairly evenly across the deals", "Most of its profit comes from many small wins"], "why": "A few outcomes dominate everything. So only back, or work on, things that could be that one big winner."}
+  ],
+  "Z05": [
+    {"q": "A secret, in Thiel's sense, is:", "o": ["Something important and true that most people don't know or believe yet", "Inside information a company keeps from its rivals", "A clever feature that's hard for others to copy"], "why": "Every great business rests on one. Most people have stopped looking, so the hunt is less crowded for anyone who keeps at it."},
+    {"q": "One reason people stopped looking for secrets is “flatness”. What does Thiel mean?", "o": ["In a big connected world, you assume someone smarter already found it", "Markets are so flat that no new idea can make a profit", "Life is comfortable enough that nobody bothers to dig"], "why": "Flatness sits beside incrementalism, risk aversion and complacency. Comfort is complacency, a separate reason."},
+    {"q": "Airbnb and Uber were built on what kind of secret?", "o": ["Spare rooms and cars that nobody was matching to demand", "A new technology that nobody else had", "A loophole that let them skip regulations"], "why": "Looking back, it seems obvious, which is typical of a good secret. “Everyone would have thought of that” is no reason to drop an idea."}
+  ],
+  "Z06": [
+    {"q": "What is Thiel's law?", "o": ["A startup messed up at its foundation cannot be fixed", "A startup should hire its team before it builds a product", "A startup's first idea is rarely its best one"], "why": "The first decisions, who you start with, who owns what, how people are paid, are the hardest to undo."},
+    {"q": "What does Thiel say about the size of a board?", "o": ["Three is ideal, and never more than five", "The more experts on it, the better", "Seven, so a vote can never tie"], "why": "A small board can actually hold the CEO to account. A big one can't."},
+    {"q": "What ended most internal fights at PayPal?", "o": ["Giving each person exactly one thing to own", "Paying everyone the same salary", "Having the founders settle every disagreement"], "why": "Judging each person on one job meant nobody was competing for the same turf."}
+  ],
+  "Z07": [
+    {"q": "What does Thiel say is the most common reason businesses fail?", "o": ["Poor sales, not a bad product", "Running out of money too early", "Too many competitors"], "why": "Engineers believe a great product sells itself. Sales is hidden on purpose, since nobody wants to feel sold to, so people underrate it."},
+    {"q": "Like the power law, how does Thiel say distribution usually works?", "o": ["One channel beats all the others combined", "Spreading across many channels is safest", "The cheapest channel always wins"], "why": "Find the one channel that works for your product and focus on it."},
+    {"q": "A €5-a-month app: a user who stays 6 months is worth €30. Why can't you win each one by hand?", "o": ["Winning one by hand costs nearly what they're worth", "Selling by hand only works for physical products", "People don't trust apps sold to them in person"], "why": "30 minutes at €40 an hour is €20 a user: only 1.5 times. The channel has to be nearly free per user, like a community or users who bring users."}
+  ],
+  "Z08": [
+    {"q": "Where does Thiel see the big opportunity with computers?", "o": ["Tools that help people do more, not replace them", "Software that replaces workers wherever it can", "Machines that can run whole companies alone"], "why": "People and computers are good at different things. PayPal's fraud system flagged suspicious payments and let people decide."},
+    {"q": "Why did most cleantech companies of the 2000s fail, according to Thiel?", "o": ["They couldn't answer the seven questions well", "Governments stopped paying them subsidies", "Oil became too cheap for them to compete"], "why": "Engineering, timing, monopoly, people, distribution, durability and secret: most answered few of them. Solyndra is the main example."},
+    {"q": "You score your idea on the seven questions and get a few “not sure”s. What does Thiel suggest?", "o": ["Get as many yeses as you can, and be honest about the rest", "Drop any idea that doesn't get seven yeses", "Ignore the score and back your favourite"], "why": "Nobody gets seven yeses. A “not sure” is a question to go and find out."}
+  ],
+  "O01": [
+    {"q": "Why do most businesses end up competing on price?", "o": ["Customers can line them up and see the same thing", "Their costs are higher than their rivals'", "They spend too little on advertising"], "why": "If you look the same, price is the only difference left. The way out isn't a better ad, it's a different offer."},
+    {"q": "A Grand Slam Offer is:", "o": ["An offer so good people feel stupid saying no", "A big discount for the first customers only", "Your products bundled at a lower total price"], "why": "It bundles everything needed for the result, so you become a category of one with nothing to compare your price against."},
+    {"q": "Hormozi ranks three things by how much they matter. In order:", "o": ["Market, offer, persuasion", "Offer, persuasion, market", "Persuasion, market, offer"], "why": "A great offer in a market that doesn't want it fails; a decent one in a desperate market does fine. Selling skill matters least."}
+  ],
+  "O02": [
+    {"q": "The four signs of a good market are massive pain, purchasing power, easy to target and:", "o": ["Growing", "Few competitors", "Cheap to serve"], "why": "A growing market means you ride a wave instead of fighting for a shrinking pie."},
+    {"q": "Struggling students with a real problem fail which test?", "o": ["Purchasing power", "Massive pain", "Easy to target"], "why": "They need it, but they can't pay $2,000. Pain without money doesn't make a market."},
+    {"q": "Why does Hormozi say to niche down?", "o": ["The same thing aimed at one group can sell for many times more", "A small group is cheaper to reach with ads", "Big markets are already full of competitors"], "why": "A general offer competes with everyone and sells cheap; a specific one fits exactly. Then commit: hopping markets resets you to zero."}
+  ],
+  "O03": [
+    {"q": "Why does Hormozi argue for premium prices?", "o": ["More money lets you deliver much better results", "Higher prices attract more customers", "It makes up for the clients you lose to cheaper rivals"], "why": "The virtuous cycle: more to deliver with, more committed customers, better results, better referrals."},
+    {"q": "A prospect says “it's too expensive”. What does that usually mean?", "o": ["They don't yet see enough value", "Your price really is too high for the market", "They're waiting for you to offer a discount"], "why": "Price is an issue only when the value isn't clear. Add value or change how they pay; don't discount to close."},
+    {"q": "Why isn't being the cheapest a strategy?", "o": ["There's always someone willing to go broke faster", "Cheap customers rarely pay on time", "Low prices can't be advertised profitably"], "why": "And cheap prices run the cycle backwards: less to deliver with, less committed customers, worse results."}
+  ],
+  "O04": [
+    {"q": "In the value equation, which two do you push down?", "o": ["Time delay, and effort and sacrifice", "Price, and the number of competitors", "Dream outcome, and perceived likelihood"], "why": "Value = (dream outcome × perceived likelihood) ÷ (time delay × effort and sacrifice). Push the top up and the bottom down."},
+    {"q": "Where does Hormozi say the cheap, big wins usually are?", "o": ["Making it faster and easier", "Promising a bigger dream outcome", "Lowering the price"], "why": "Most businesses only push the dream outcome. Done-for-you is valuable mainly because it drives effort to almost zero."},
+    {"q": "A result in the first week raises which levers?", "o": ["Perceived likelihood, and how fast it feels", "Dream outcome, and effort", "Only the dream outcome"], "why": "A quick first win is proof it works for them, and it makes the wait feel shorter."}
+  ],
+  "O05": [
+    {"q": "After naming the dream outcome, what's the next step in building the offer?", "o": ["List every problem they'll hit on the way", "Set the price", "Pick the bonuses"], "why": "Before, during and after: every step where they'd quit or doubt. Each problem then becomes a solution."},
+    {"q": "Turned into a solution, “I don't have time to cook” becomes:", "o": ["How to eat well with ten minutes a day", "A list of recipes to try this week", "Why cooking matters more than you think"], "why": "Reword each problem as its solution. Each one then raises a lever in the value equation."},
+    {"q": "When you trim and stack, what do you keep?", "o": ["What's cheap for you and valuable to them", "Whatever your competitors also include", "The solutions that took longest to build"], "why": "Cut what's costly to you and worth little to them. The list of problems also becomes your sales script."}
+  ],
+  "O06": [
+    {"q": "Why does Hormozi say bonuses beat discounts?", "o": ["A discount says it's worth less; a bonus adds value and keeps the price", "Bonuses cost you nothing to deliver", "Customers can't compare bonuses between sellers"], "why": "Make each bonus answer an objection, give it a name and show its value."},
+    {"q": "Scarcity and urgency only work when:", "o": ["They're true", "They're repeated in every message", "The deadline is under 24 hours"], "why": "Fake limits get found out and cost you trust."},
+    {"q": "A conditional guarantee means:", "o": ["If they do the work and don't get the result, you make it right", "Money back, no questions asked", "All sales are final, with an honest reason"], "why": "Unconditional is no questions asked; the anti-guarantee is all sales final. Pick one you can actually keep."}
+  ],
+  "G01": [
+    {"q": "What three pieces does Hormozi say you need to make money?", "o": ["Stuff to sell, people to sell it to, and getting them to buy", "A product, a website and a sales team", "Money, time and a good idea"], "why": "$100M Offers covered the first. This book covers the second, because strangers can only buy if they know you exist."},
+    {"q": "Why do lots of leads “forgive a lot”?", "o": ["They give you endless chances to get the rest right", "Some leads will buy whatever you sell", "More leads make each ad cheaper"], "why": "A weak product or weak selling can be fixed while the chances keep coming. “I cannot lose if I do not quit.”"},
+    {"q": "After $150,000 in refunds, what turned the business around?", "o": ["Selling gym owners the advertising system itself", "Cutting the price of the online fitness offer", "Hiring a bigger sales team"], "why": "A broke gym owner paid $6,000 for it, and eight more said yes the next day. Giving away the secrets was the breakthrough."}
+  ],
+  "G02": [
+    {"q": "What makes a lead an engaged lead?", "o": ["They've shown interest in what you sell", "They've already paid you something", "They found you without any ads"], "why": "A lead is anyone you can contact. Engaged leads are the true output of advertising."},
+    {"q": "Why did a 13-minute case study beat the webinar that took eight Sundays?", "o": ["It showed real results they wanted, then “book a call”", "It was shorter, so more people finished it", "It went out to a much bigger list"], "why": "Nobody wanted the webinar. They did want proof the ads worked for a gym like theirs."},
+    {"q": "Salty pretzels at a bar show what a good lead magnet does:", "o": ["Solves one problem and reveals the next, which you sell", "Gives away the thing you sell most of", "Costs so little that profit doesn't matter"], "why": "The pretzels solve hunger and make you thirsty; the drinks pay for them. Give away the secrets, sell the implementation."}
+  ],
+  "G03": [
+    {"q": "Warm outreach is:", "o": ["Contacting people who know you, one at a time", "Posting content for your followers", "Messaging strangers who fit your customer"], "why": "The Core Four: warm one to one is outreach, warm one to many is content, cold one to one is cold outreach, cold one to many is paid ads."},
+    {"q": "In warm outreach, how does Hormozi suggest you make the offer?", "o": ["Ask whether they know anyone who'd want it", "Ask them straight out to buy", "Send them your price list"], "why": "You never ask them to buy, so it isn't pushy, and many reply “me”. First acknowledge, compliment, then ask."},
+    {"q": "Roughly how many reach-outs does it take to get one paying customer?", "o": ["About 100", "About 10", "About 1,000"], "why": "One in five replies, one in five of those takes the free offer, one in four of those pays."}
+  ],
+  "G04": [
+    {"q": "Each piece of content should do three things, in order:", "o": ["Hook, retain, reward", "Hook, ask, close", "Teach, prove, sell"], "why": "Hook: a reason to look. Retain: curiosity, through lists, steps or stories. Reward: deliver on the hook's promise."},
+    {"q": "“Give until they ask” means:", "o": ["Give far more value than you ask for", "Give discounts until people ask to buy", "Give content only to people who ask for it"], "why": "Give in public, ask in private. An ask can sit inside a post, or come every eleventh one."},
+    {"q": "What does Hormozi say is the asset that compounds?", "o": ["The audience", "The content", "The platform"], "why": "The content disappears; the audience grows. Measure it monthly."}
+  ],
+  "G05": [
+    {"q": "Cold outreach brings three problems, solved in order. The first is:", "o": ["A way to contact them: a list", "Knowing what to say so they reply", "Reaching out often enough"], "why": "Then what to say (a personal opener and big fast value), then volume (automate, and follow up more times, more ways)."},
+    {"q": "What tripled the take rate?", "o": ["Swapping a “game plan session” for free real work", "Writing longer, more detailed emails", "Calling instead of emailing"], "why": "Strangers give you seconds, so give away something people normally pay for. Simpler emails got more replies, not longer ones."},
+    {"q": "The new cold outreach team made no sales in its first month. What's the lesson?", "o": ["Expect it to take about a year, not twelve weeks", "Cold outreach doesn't work in a crisis", "Hand it to an agency instead"], "why": "Sales went 0, 2, 4, 6 and on to 30 by May. A competitor's invisible outreach made $10 million a month."}
+  ],
+  "G06": [
+    {"q": "In an ad, the callout is:", "o": ["The first seconds that make the right people notice", "The button that tells them what to do", "The price and the deadline"], "why": "Labels, yes-questions, if-then statements, ridiculous results. Focusing there made Hormozi's ads 20 times more efficient."},
+    {"q": "Lifetime gross profit per customer, against what one costs to get, should be at least:", "o": ["3 to 1", "1 to 1", "10 to 1"], "why": "Businesses that struggle to grow are below 3 to 1. If your cost is within three times your industry's, fix the business model, not the ads."},
+    {"q": "Client-financed acquisition means:", "o": ["A customer's first 30 days pay for getting and serving them", "Customers pay for your ads through a fee", "Customers bring friends so you don't pay for ads"], "why": "Then money stops being the limit on growth."}
+  ],
+  "G07": [
+    {"q": "The three things you can do to any Core Four activity, in order:", "o": ["More, better, new", "New, better, more", "Better, cheaper, faster"], "why": "Do more of what works, make it better, and only then take it somewhere new."},
+    {"q": "The Rule of 100 is:", "o": ["100 primary actions a day, for 100 days in a row", "100 reach-outs before you judge a channel", "100 customers before you raise your price"], "why": "100 reach-outs, or 100 minutes making content, or 100 minutes making ads, every day."},
+    {"q": "Which improvement doubles your leads?", "o": ["A step that goes from 5% to 10%", "A step that goes from 30% to 35%", "A step that goes from 60% to 65%"], "why": "Same five points, but 5 to 10 doubles while 30 to 35 adds only 16%. Fix the step with the biggest drop-off first."}
+  ],
+  "G08": [
+    {"q": "The referral growth equation is:", "o": ["The share of customers referred minus the share who leave", "Referrals per customer times the price", "New customers minus what the ads cost"], "why": "If referrals beat churn, you grow without advertising. Most businesses are on a hamster wheel, with the two about equal."},
+    {"q": "Hormozi gives two reasons a business gets no referrals:", "o": ["The product isn't as good as you think, and you don't ask", "Customers are too busy, and the reward is too small", "The market is too small, and too crowded"], "why": "Build goodwill by giving more value than you charge for, then ask."},
+    {"q": "When is the best time to ask for a referral?", "o": ["Right when they buy: ask who, not if", "After a year, once they're loyal", "Only after they've left a good review"], "why": "“People who do this with someone else get three times the results. Who else could do this with you?”"}
+  ],
+  "G09": [
+    {"q": "The 3 Ds for training someone are:", "o": ["Document, demonstrate, duplicate", "Decide, delegate, drop", "Define, design, deliver"], "why": "Write the checklist, do it in front of them, then they do it in front of you. If they get it wrong, the checklist is wrong."},
+    {"q": "What was really behind the cold outreach team missing its goal twice?", "o": ["Hiring: reps left faster than new ones came in", "The scripts were too long", "The lists were out of date"], "why": "It took 40 interviews per hire. Group interviews fixed it within six weeks, and sales doubled. The method was fine."},
+    {"q": "How does Hormozi say to use an agency?", "o": ["Pay it to teach you, then switch to consulting", "Let it run things for as long as results hold", "Start with the cheapest and upgrade later"], "why": "Otherwise you get the cycle of insanity: the best rep moves on and results slide."}
+  ],
+  "G10": [
+    {"q": "An affiliate is:", "o": ["An independent business that tells its audience to buy your stuff", "A customer who refers friends for a reward", "An employee paid only on commission"], "why": "You get affiliates the way you get customers, with an offer: a fast, simple way to make money promoting you."},
+    {"q": "“Whisper, tease, shout” describes:", "o": ["How to launch with affiliates, like a film's trailers", "How to raise your prices in three steps", "How to follow up with a cold lead"], "why": "Whisper months ahead, tease from 30 days out, shout with bonuses and urgency from three days out."},
+    {"q": "How does Hormozi suggest you qualify affiliates?", "o": ["Make them pay: a customer first, then trained and certified", "Pick only the ones with the biggest audiences", "Give them a free trial of the product"], "why": "If they pay, they pay attention."}
+  ],
+  "G11": [
+    {"q": "“Open to goal” means:", "o": ["Committing to an outcome, not a number of tries", "Keeping your options open until the goal is clear", "Starting each day without a fixed plan"], "why": "A gym chain's sales managers could set their own hours, as long as they signed up five members a day."},
+    {"q": "Why did Hormozi's first 300 flyers get just one call?", "o": ["At half a percent, 300 flyers is one and a half people", "The offer on the flyer was too weak", "Flyers had stopped working by then"], "why": "The right action in the wrong amount still fails. A mentor ran 5,000 a day for a month."},
+    {"q": "What's the lesson of the many-sided die?", "o": ["Keep rolling: the more you roll, the better you get", "Pick the die with the fewest sides", "Stop once you've rolled a few reds"], "why": "Every green turns another side green. Roll enough and the die you were given doesn't matter; if you quit, you lose."}
+  ],
+  "W01": [
+    {"q": "A money model is:", "o": ["A sequence of offers, each solving the next problem", "A pricing table with three tiers", "A forecast of next year's revenue"], "why": "Offer the right thing the moment they need it, again and again, like the $19-a-day rental car that became $100 a day."},
+    {"q": "The 30-day rule says:", "o": ["Cover the cost of getting a customer within 30 days", "Refund anyone who asks within 30 days", "Make every new customer an offer within 30 days"], "why": "Then a credit card's 30 days of interest-free money can pay for your ads, and the cost of a customer stops being the problem."},
+    {"q": "The four types of offers are attraction, upsell, downsell and:", "o": ["Continuity", "Referral", "Discount"], "why": "Attraction gets them in, upsells make cash, downsells turn a no into a yes, continuity brings in cash every month."}
+  ],
+  "W02": [
+    {"q": "In “win your money back”, the customer:", "o": ["Pays now, and earns it back by hitting the goal or doing the actions", "Pays only if the programme works for them", "Gets a free first month, then pays double"], "why": "Back as cash or store credit, which works just as well. The real money comes from the people who succeed and have something else to buy."},
+    {"q": "Hormozi says only use “win your money back” if:", "o": ["Your refund rate is below 5%", "You've run the programme for a year", "Your price is under $500"], "why": "And if someone asks for their money back, give it."},
+    {"q": "In a giveaway, what happens to everyone who doesn't win?", "o": ["They're offered the same prize at a discount", "They get a small consolation gift", "They're entered into next month's draw"], "why": "The certification company's “partial scholarships” sold so well they had to cap them."}
+  ],
+  "W03": [
+    {"q": "In a decoy offer, you advertise:", "o": ["A free or cheap lesser version, then show the premium beside it", "The premium version at a big discount", "Two equal options at different prices"], "why": "Make the contrast huge. When Hormozi's gyms did it, 70 to 80% chose the $399 premium."},
+    {"q": "The boot shop sold one pair at $600 with two pairs free. The rule behind it:", "o": ["Raise prices for real, then give more free than paid", "Take a third off everything", "Only bundle things that are exactly the same"], "why": "“Buy one, get two free” usually beats “33% off”, and the free things can be different from the paid one."},
+    {"q": "In “pay less now, or pay more later”, paying later means:", "o": ["Nothing today, full price later only if it works", "A monthly plan with interest", "A deposit now and the rest after a year"], "why": "No risk, a conditional guarantee, and their card on file. Then offer paying now at 20 to 50% off, with bonuses."}
+  ],
+  "W04": [
+    {"q": "The classic upsell is built on:", "o": ["“You can't have X without Y”", "“You don't need that, you need this”", "“Here's the premium one first”"], "why": "Offer the fix for the next problem the moment they notice it. The other two are the menu upsell and the anchor upsell."},
+    {"q": "What sold supplements after 19 consults with no sales?", "o": ["Asking “chocolate or vanilla?” instead of whether they wanted it", "Cutting the price in half", "Handing out a free sample first"], "why": "A or B, not yes or no. Then “want to use the card on file?” The next 20 bought."},
+    {"q": "An anchor upsell should be priced at:", "o": ["Five to ten times your main offer", "Just above your main offer", "Twice your main offer"], "why": "Get the gasp, come to the rescue, show the main offer. It must be real: offer a premium you'd happily deliver."}
+  ],
+  "W05": [
+    {"q": "What should a downsell never do?", "o": ["Offer the same thing for less", "Change how the customer pays", "Remove a feature to lower the price"], "why": "That trades trust for a sale, like the insurance salesman who cut $5,000 to $400. Change how they pay or what they get."},
+    {"q": "“It costs too much” usually means:", "o": ["It costs too much up front", "They don't want it at all", "A competitor quoted them less"], "why": "So payment plans get more buyers and still collect the full price."},
+    {"q": "In a trial with penalty, the customer:", "o": ["Starts free, and pays a fee only if they don't do the work", "Pays a small fee to try, refunded if they stay", "Gets a free week, then a higher price"], "why": "The mirror of “win your money back”. Always take a card, and make the check-ins required: they're the upsell meetings."}
+  ],
+  "W06": [
+    {"q": "Why does Hormozi put continuity offers last?", "o": ["They bring in less cash today, so other offers must pay for the customer", "Customers only stay once a free trial has ended", "They're the easiest offer to advertise on their own"], "why": "Nobody wants a recurring commitment to something they haven't tried. The other offers bring the cash; continuity stacks recurring revenue."},
+    {"q": "Billing every four weeks instead of monthly gives you:", "o": ["13 payments a year: 8.3% more revenue", "Fewer failed card payments", "Lower churn, because the bills feel smaller"], "why": "At a 20% margin that's 41% more profit, for the same sale."},
+    {"q": "In a waived fee offer:", "o": ["Month to month has a setup fee; commit for a year and it's waived", "The first month is free if they pay a year up front", "The fee is waived for anyone who refers a friend"], "why": "Leaving early means paying the fee, so quitting costs more than staying. Set it at three to five times the monthly rate."}
+  ],
+  "W07": [
+    {"q": "The three stages of a money model, each paying for the next:", "o": ["Get cash, get more cash, get the most cash", "Attract, close, retain", "Launch, grow, sell the business"], "why": "Attraction first, then upsells and downsells, then continuity. Build it all at once and it collapses on you."},
+    {"q": "How does Hormozi say to raise prices?", "o": ["In stages, until the extra yeses no longer cover the noes", "Once a year, in line with inflation", "Only when your competitors raise theirs"], "why": "Start cheap to get yeses and feedback, then raise the price step by step."},
+    {"q": "“Simple scales, fancy fails” means:", "o": ["100 ways to offer your product, not 100 products", "One price for every customer", "Only ever sell one offer"], "why": "One to four training sessions a week is four offers of the same thing. Perfect one offer at a time, and measure in quarters."}
   ]
 }
