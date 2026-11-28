@@ -35,6 +35,81 @@
     {"q": "The Goldilocks rule says motivation peaks when a task is…", "o": ["…right at the edge of your current ability", "…easy enough to do without thinking", "…as hard as you can possibly manage"], "why": "Not too easy, not too hard: too easy is boring, too hard is discouraging."},
     {"q": "According to Clear, the greatest threat to success is…", "o": ["…boredom", "…failure", "…a lack of talent"], "why": "Professionals stick to the schedule; amateurs let life get in the way. Learn to love doing the same thing again."}
   ],
+  "E01": [
+    {"q": "Your “frog” is:", "o": ["Your biggest, most important task, the one you'd most like to put off", "The smallest task on your list, to get you going", "Whatever someone else asked you to do first"], "why": "Eat it first thing, and nothing worse will happen to you all day. With two frogs, eat the ugliest one first."},
+    {"q": "“If you have to eat a live frog, it doesn't pay to sit and look at it for very long” means:", "o": ["Start without thinking about it too much", "Plan the task carefully before you begin", "Save the frog for when you've warmed up"], "why": "Looking at it longer only makes it harder to start."},
+    {"q": "Why does Tracy say to write your goal down?", "o": ["An unwritten goal is only a wish", "So you can show it to your boss", "So you can tick it off when it's done"], "why": "Only about 3% of adults have clear, written goals, and they get five to ten times as much done."}
+  ],
+  "E02": [
+    {"q": "Every minute spent planning saves about how many in doing?", "o": ["As many as ten", "About two", "About a hundred"], "why": "Ten to twelve minutes planning your day saves up to two hours. Make the list the night before."},
+    {"q": "On a list of ten tasks, the 80/20 rule says:", "o": ["Two will be worth more than the other eight together", "Two of them will take up most of your time", "Each is worth about the same if it's done well"], "why": "Each may take as long as another, but one or two are worth five or ten times the rest. That one is your frog."},
+    {"q": "Why does Tracy say not to clear up small things first?", "o": ["Whatever you do first every day becomes a habit", "Small tasks always take longer than you expect", "Small tasks are usually someone else's job"], "why": "Most people put off the top 20% and keep busy with the trivial many."}
+  ],
+  "E03": [
+    {"q": "What did Edward Banfield find was the best predictor of moving up in society?", "o": ["Thinking long-term", "Family background", "Education"], "why": "After more than 50 years of research: more than family, education or intelligence. Successful people think 5, 10 and 20 years ahead."},
+    {"q": "In the ABCDE method, a B task is:", "o": ["Should do, with mild consequences", "Must do, with serious consequences", "Something to hand to someone else"], "why": "Never do a B while an A is undone: never chase a tadpole while a frog is waiting."},
+    {"q": "“Creative procrastination” means:", "o": ["Putting off the low-value tasks on purpose", "Waiting until you're in the mood to start", "Doing small tasks first to warm up"], "why": "Everyone procrastinates; high performers choose what. To start something new, stop something old."}
+  ],
+  "E04": [
+    {"q": "Key result areas are:", "o": ["The five to seven results you're completely responsible for", "The targets your boss sets each quarter", "The parts of the job you enjoy most"], "why": "If you don't do them, nobody will. Grade yourself from 1 to 10 on each."},
+    {"q": "Why does your weakest key result area matter most?", "o": ["It sets how far you can use all your other skills", "It's the one your boss notices first", "It's the easiest one to hand off"], "why": "A manager who can't delegate is held back in everything else. And people avoid what they're weak at, which makes it worse."},
+    {"q": "Cynthia had 17 tasks. What happened after focusing on the three that added the most value?", "o": ["Output and pay doubled within a month, on 8-to-5 days", "The boss handed over three more big tasks", "The hours got longer, but the stress went down"], "why": "Those three held about 90% of the value. Everything else was support work to delegate, outsource or drop."}
+  ],
+  "E05": [
+    {"q": "Once you're prepared, Tracy's rule for launching is:", "o": ["Get it 80% right, then correct it later", "Get it right before anyone sees it", "Wait until you feel ready"], "why": "Set everything out first, like cooking a meal. Then sit forward, say “let's get to work”, and plunge in."},
+    {"q": "What did the black oil drums across the Sahara teach Tracy?", "o": ["Go as far as you can see, and you'll see far enough to go further", "Always carry more than you think you'll need", "Never cross a desert without a guide"], "why": "The drums were five kilometres apart, exactly the distance to the horizon. All you had to do was steer for the next barrel."},
+    {"q": "A major reason people put off a task is:", "o": ["Feeling they're not good enough at a key part of it", "Not knowing who the task is really for", "Having too much free time in the day"], "why": "So keep upgrading your key skills. Tracy practised typing for 20 to 30 minutes a day for three months, then wrote more than 80 books."}
+  ],
+  "E06": [
+    {"q": "About what share of the constraints holding you back are inside you?", "o": ["About 80%", "About 20%", "About half"], "why": "Your own skills, habits or organization. Successful people start by asking: what is it in me that's holding me back?"},
+    {"q": "A company retrained its whole sales force over falling sales. What was the real cause?", "o": ["An accountant had priced the products too high", "The sales team was too small", "A competitor had a better product"], "why": "Name the right constraint before you work on it. Once it's gone, the next one appears."},
+    {"q": "Which is one of the four habits of optimists, from Martin Seligman's study?", "o": ["Seeking the lesson in every setback", "Expecting everything to go well", "Not dwelling on problems at all"], "why": "They look for the good, seek the lesson, look for the solution, and think and talk about their goals."}
+  ],
+  "E07": [
+    {"q": "How long does it take to get your full attention back after an interruption?", "o": ["About 17 minutes", "About 2 minutes", "About an hour"], "why": "Multitasking is really task shifting, and each shift costs you."},
+    {"q": "Why not check email first thing in the morning?", "o": ["The little dopamine hits make it hard to focus all day", "Most messages only arrive later in the morning", "Replies sent in the afternoon get read more"], "why": "Like a slot machine's bell. Check twice a day instead, at 11 am and 3 pm."},
+    {"q": "Tracy's way to double your productivity:", "o": ["90 minutes on your frog, 15 off, another 90, then email", "Check email every 30 minutes so nothing piles up", "Work on two tasks at once, switching often"], "why": "Devices and notifications off. Only after the two blocks do you check anything."}
+  ],
+  "E08": [
+    {"q": "The “Swiss cheese” method is:", "o": ["Working on a task for a set time, even 5 or 10 minutes, then stopping", "Doing the easy parts of a task first", "Leaving gaps in your day for surprises"], "why": "Punch a hole in it. The other way in is the salami slice: write out every step, then do just one."},
+    {"q": "Single handling a task means:", "o": ["Once you start, keep going until it's 100% done", "Touching each task only once a day", "Doing one task a day and nothing else"], "why": "That can cut the time by 50% or more. Starting and stopping can add up to 500%."},
+    {"q": "Why does a sense of urgency help, according to Tracy?", "o": ["Starting takes energy, and moving fast builds momentum", "Deadlines make other people take you seriously", "Working fast means fewer small mistakes"], "why": "It can also trigger flow. Say “do it now” to start, and “back to work” when you drift."}
+  ],
+  "Y01": [
+    {"q": "Algamish's secret of wealth is:", "o": ["A part of all you earn is yours to keep", "Lend your gold only to friends", "Earn more before you try to save"], "why": "Not less than a tenth, however little you earn. Pay yourself first."},
+    {"q": "Why was Arkad's first year of savings lost?", "o": ["It was trusted to a brickmaker to buy jewels", "It was gambled on the chariot races", "It was stolen on the road to Nineveh"], "why": "The Phoenicians sold Azmur worthless glass. “Would you ask the breadmaker about the stars?”"},
+    {"q": "Algamish told Arkad “you're eating the children”. What were the children?", "o": ["What the saved coins earned", "The coins Arkad had saved", "Arkad's wages to come"], "why": "Every coin you save is a slave that works for you, and what it earns is its children. Arkad was spending the rental on feasts."}
+  ],
+  "Y02": [
+    {"q": "The first cure for a lean purse:", "o": ["For every ten coins you put in, take out only nine", "Spend only on what you truly need", "Borrow only from people you trust"], "why": "Ten eggs in the basket every morning, nine out every evening, and the basket overflows."},
+    {"q": "What does Arkad say happens to “necessary expenses”?", "o": ["They grow to equal your income, unless you fight it", "They shrink as you get older", "They stay the same whatever you earn"], "why": "Don't confuse them with desires. Keep what you need within nine-tenths, and cross out the rest without regret."},
+    {"q": "Arkad says your wealth isn't the coins in your purse but:", "o": ["The stream of income they bring in", "The house you live in", "The trade you've learned"], "why": "That's the third cure, make thy gold multiply. The fourth is to guard it from loss."}
+  ],
+  "Y03": [
+    {"q": "Why does Arkad say gambling doesn't bring good luck?", "o": ["The chances are always against the player", "The gods punish people who gamble", "Winners are always robbed afterwards"], "why": "In farming, honest trade and every kind of work, the chances of profit are in your favour if you keep at it."},
+    {"q": "Why did the animal buyer miss out on the cheap flock of 900 sheep?", "o": ["By waiting to count them in daylight", "By not having enough gold with them", "By thinking the price was too high"], "why": "By morning the city was threatened, and others paid nearly three times as much. Pay a deposit once you're convinced: it protects you from your own wavering."},
+    {"q": "The Syrian visitor's word for someone who puts off what's good for them is:", "o": ["Procrastinator", "Gambler", "Dreamer"], "why": "Opportunity won't wait for slow people. Good luck follows people of action."}
+  ],
+  "Y04": [
+    {"q": "Kalabab asks: a bag of gold, or a tablet of wisdom? Nomasir's story shows:", "o": ["The tablet is worth more: the gold was lost, the laws won it back", "The gold is worth more, if you invest it at once", "They're worth the same to anyone careful"], "why": "After ten years, Nomasir brought back three bags: one for the bag of gold, two for the tablet."},
+    {"q": "How did Nomasir lose the gold?", "o": ["A rigged horse race, then a partner who spent it", "A ship that sank on the way to the Phoenicians", "A loan to a friend that was never repaid"], "why": "Tricksters, and a business Nomasir didn't know: laws four and five."},
+    {"q": "The fifth law says gold flees from anyone who:", "o": ["Tries to force impossible earnings from it", "Saves less than a tenth of their earnings", "Keeps all of it in one place"], "why": "Or follows the advice of tricksters, or trusts their own inexperience and romantic dreams."}
+  ],
+  "Y05": [
+    {"q": "Rodan's sister wants the king's gold lent to her husband, Aram. What does Mathon advise?", "o": ["Keep it safe, and help family in other ways", "Lend it, since family always repays", "Lend half and keep half back"], "why": "Aram isn't wise in guarding gold. Lend only to people and businesses with an established record."},
+    {"q": "Which loans does Mathon say are safest?", "o": ["To people whose possessions are worth more than the loan", "To family and close friends", "To people with big plans and high returns"], "why": "Next come people with steady earnings from work. Riskiest are people with neither."},
+    {"q": "What do Babylon's walls stand for today?", "o": ["Insurance, savings and dependable investments", "A good job with a steady wage", "A house you own outright"], "why": "Babylon lasted because it was well protected. Build your walls before the attack comes."}
+  ],
+  "Y06": [
+    {"q": "Dabasir's plan for getting out of debt splits income how?", "o": ["A tenth kept, seven-tenths to live on, two-tenths to creditors", "Half to live on, half to the creditors", "A tenth kept, the rest to creditors until they're paid"], "why": "The two-tenths is divided fairly among the creditors every full moon."},
+    {"q": "Sira asks how Dabasir can call themselves free. The point is:", "o": ["With the soul of a free person, you go home and face your debts", "Once a slave, a person can never be free again", "Freedom means getting away from your creditors"], "why": "Nobody can respect themselves who doesn't repay honest debts. Dabasir went home and paid back every one."},
+    {"q": "What did the Shrewsburys do with the plan?", "o": ["Showed every creditor the list and offered 20% of income", "Took out a new loan to pay off the old ones", "Stopped paying until they'd saved a tenth"], "why": "The creditors agreed. They learned to live on 70%, and a year later the debts were shrinking and the savings growing."}
+  ],
+  "Y07": [
+    {"q": "What did Megiddo say is the best friend a person can have?", "o": ["Work", "Gold", "A wise master"], "why": "Work done well would make them valued. Zabado, who shirked, was broken; Pirate, who fought, was killed."},
+    {"q": "How did Sharru Nada start saving toward freedom?", "o": ["Selling the baker's honey cakes in the streets, splitting the profit", "Gambling a little of the baker's money", "Borrowing from Arad Gula"], "why": "Sharru Nada talked the baker into buying a willing worker, learned to bake, then asked to sell."},
+    {"q": "Why did Arad Gula buy Sharru Nada and smash the tablet of ownership?", "o": ["Sharru Nada's words about work had set Arad Gula free", "The king had ordered the slaves freed", "Sharru Nada had saved enough to pay"], "why": "Arad Gula took Megiddo's words to heart, earned freedom and prospered. Work was the only key to that wealth."}
+  ],
   "Z01": [
     {"q": "Thiel's question for spotting a new idea is:", "o": ["What important truth do very few people agree with you on?", "What would you pay for that doesn't exist yet?", "Which big market is growing fastest right now?"], "why": "A good answer has the shape “most people believe X, but the truth is the opposite of X”. It's hard, and that's the point."},
     {"q": "After the dot-com crash, Silicon Valley learned “improve on the competition”. What does Thiel say instead?", "o": ["Competitive markets destroy profits", "Copy the leader, then beat it on price", "Ignore rivals and focus only on product"], "why": "He turns all four lessons of 2000 round: be bold, make a plan, avoid competition, and take sales as seriously as product."},
@@ -74,6 +149,31 @@
     {"q": "Where does Thiel see the big opportunity with computers?", "o": ["Tools that help people do more, not replace them", "Software that replaces workers wherever it can", "Machines that can run whole companies alone"], "why": "People and computers are good at different things. PayPal's fraud system flagged suspicious payments and let people decide."},
     {"q": "Why did most cleantech companies of the 2000s fail, according to Thiel?", "o": ["They couldn't answer the seven questions well", "Governments stopped paying them subsidies", "Oil became too cheap for them to compete"], "why": "Engineering, timing, monopoly, people, distribution, durability and secret: most answered few of them. Solyndra is the main example."},
     {"q": "You score your idea on the seven questions and get a few “not sure”s. What does Thiel suggest?", "o": ["Get as many yeses as you can, and be honest about the rest", "Drop any idea that doesn't get seven yeses", "Ignore the score and back your favourite"], "why": "Nobody gets seven yeses. A “not sure” is a question to go and find out."}
+  ],
+  "M01": [
+    {"q": "Why does asking your mum if your idea is good fail?", "o": ["She'll say yes because she loves you", "She doesn't know your market", "She'll only point out what's wrong"], "why": "It's not her fault: you asked the wrong question. Ask about her life and her past, not your idea."},
+    {"q": "Which is one of the Mom Test's three rules?", "o": ["Ask about specifics in the past, not guesses about the future", "Describe your idea clearly before asking anything", "Always ask what they'd pay for it"], "why": "The other two: talk about their life instead of your idea, and talk less and listen more."},
+    {"q": "Which is the better question?", "o": ["“When did this last happen? Talk me through it.”", "“Would you buy something that did this?”", "“Do you think it's a good idea?”"], "why": "People are optimistic about their future selves. What they did last time is a fact."}
+  ],
+  "M02": [
+    {"q": "“That sounds really cool!” is which kind of bad data?", "o": ["A compliment", "Fluff", "A feature request"], "why": "Deflect it and get back to their situation. A compliment is worth nothing."},
+    {"q": "Someone says “I'd use that every week”. What do you do?", "o": ["Ask when they last needed it, and what they did", "Note them down as a likely customer", "Ask how much they'd pay each week"], "why": "“Would”, “might” and “always” are fluff. Anchor it to a real event."},
+    {"q": "Someone says “it should sync with my watch”. The best reply:", "o": ["“What would that let you do that you can't now?”", "“Great idea, I'll add it to the list.”", "“Would you pay extra for that?”"], "why": "Dig under a feature request for the reason behind it, instead of building it as told."}
+  ],
+  "M03": [
+    {"q": "Which questions are most worth asking?", "o": ["The scary ones that could prove your idea wrong", "The ones people enjoy answering", "The ones about features you've built"], "why": "Ask them early. A clear “no” is progress; a vague “maybe” is the real waste."},
+    {"q": "What should you prepare before every conversation?", "o": ["Your three big questions", "A short pitch of your idea", "A survey to send afterwards"], "why": "What you most need to learn right now. Without them, you drift into pleasant chat and learn nothing."},
+    {"q": "Why keep it casual instead of a formal interview?", "o": ["In a formal interview, people get stiff and polite", "A casual chat needs no consent form", "Formal interviews take too long to set up"], "why": "Many good conversations take five minutes. No “I'm doing some research”, no survey voice."}
+  ],
+  "M04": [
+    {"q": "The three currencies of commitment are:", "o": ["Time, reputation risk and money", "Time, attention and feedback", "Money, contracts and referrals"], "why": "Real interest means giving up something they value."},
+    {"q": "“Sounds great, keep me posted” is:", "o": ["A zombie lead: it means no", "A warm lead to follow up every week", "A yes, once you send more details"], "why": "Compliments without commitment. Ask for a next step: if they refuse, you've still learned something."},
+    {"q": "Cleo sold its paid beta only to its waitlist. Joining the waitlist cost people:", "o": ["Time, and the paid beta cost money", "Reputation, and the paid beta cost time", "Nothing: only the beta counted"], "why": "About $30K a month within days, before any public launch."}
+  ],
+  "M05": [
+    {"q": "“Startups don't starve, they drown” means:", "o": ["Too many possible customers make the feedback a mess", "Too much money makes founders careless", "Too many features slow the product down"], "why": "Narrow down until you know where to find them, and talk to one group until the answers repeat."},
+    {"q": "Which customer group is specific enough?", "o": ["Final-year students who need an internship", "Students", "Young people who use apps"], "why": "A group is only specific enough when you can say where to find them this week."},
+    {"q": "If more than one of you is learning, why share the notes?", "o": ["Otherwise one person becomes the bottleneck", "So nobody takes the same notes twice", "Because customers ask to see them"], "why": "And the others end up arguing from memory. Take notes in their words, and review them right after."}
   ],
   "O01": [
     {"q": "Why do most businesses end up competing on price?", "o": ["Customers can line them up and see the same thing", "Their costs are higher than their rivals'", "They spend too little on advertising"], "why": "If you look the same, price is the only difference left. The way out isn't a better ad, it's a different offer."},

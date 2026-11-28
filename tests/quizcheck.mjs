@@ -1,6 +1,6 @@
 // a book chapter with questions (Atomic Habits): listen with the map, then answer 3 multiple-choice questions; the score is
 // the grade (all right: nailed, back in about 10 days; any wrong: shaky, back in about 3), and the revisit asks them again.
-// Zero to One and the Hormozi books have questions too; books without them keep the old four steps.
+// Every other book has questions too.
 import { launch, openPage, check, summary, noHScroll } from "./harness.mjs";
 import fs from "fs";
 const QUIZ = JSON.parse(fs.readFileSync(new URL("../scripts/book-quiz.json", import.meta.url), "utf8"));
@@ -84,11 +84,17 @@ const saved = page => page.evaluate(() => { const h = window.__pub[window.__pub.
   check("no errors (other books)", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
-{ // a book without questions keeps its four steps
+{ // Eat That Frog!, Babylon and The Mom Test too: no book chapter guesses first or asks you to write any more
   const { page, errors, ctx } = await openPage(browser, { width: 402, time: T });
-  await fire(page, "cur-start", "goal_read", "E01");
-  check("Eat That Frog! still guesses first", !(await page.$(".ses-quiz")) && /guess/i.test(await txt(page, ".ses-brief")) && !!(await page.$("#ses-guess")));
-  check("no errors (no questions)", errors.length === 0, errors.join(" | "));
+  for (const lid of ["E01", "Y04", "M05"]) {
+    await fire(page, "cur-start", "goal_read", lid);
+    check(`${lid}: listen, then 3 questions, nothing to write`, !!(await page.$(".ses-quiz")) && !(await page.$("#ses-guess")) && /Nothing to write/.test(await txt(page, ".ses-brief")));
+    await page.click('.qz-btns [data-action="ses-stage"][data-i="1"]'); await page.clock.runFor(40);
+    check(`${lid}: its own questions`, (await txt(page, ".qz-q:nth-child(1) .qz-t")) === QUIZ[lid][0].q);
+    await page.click('[data-action="ses-stop"]').catch(() => {}); await page.clock.runFor(60);
+    if (await page.$(".ses-quiz")) { await page.click('.qz-btns [data-action="ses-stage"][data-i="0"]').catch(() => {}); await page.clock.runFor(40); await page.click('[data-action="ses-stop"]').catch(() => {}); await page.clock.runFor(60); }
+  }
+  check("no errors (round 2 books)", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
 await browser.close();
