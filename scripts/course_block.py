@@ -4,7 +4,7 @@ import json, os, re
 
 HTML = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "time-tracker.html")
 LIBRARY = os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "youtube-digest", "data", "library.json")
-KEYS = ["id", "order", "rung", "stage_name", "concept", "estimateMin", "teach", "task", "co", "rev", "after", "watch", "read",
+KEYS = ["id", "order", "quiz", "rung", "stage_name", "concept", "estimateMin", "teach", "task", "co", "rev", "after", "watch", "read",
         "walk", "thread", "need", "needNote", "key", "rtask", "rneed", "rkey"]
 
 

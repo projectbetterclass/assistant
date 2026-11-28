@@ -15,7 +15,7 @@ for (const w of [402, 1280]) {
   check(`${w} a lesson card: the lesson, the part, today, the end`, /Your FIRE number/.test(fire) && /F01/.test(fire) && /Part 1 of 2 · learn it/.test(fire) && /Today: Guess first/.test(fire) && /You end with: the idea in one line\. Next time: work out your number/.test(fire), fire);
   check(`${w} no lesson text on the card`, !/The idea\.|walk-s|Worked:/.test(await page.$eval('.nowc-card[data-name="FIRE plan"]', e => e.innerHTML)));
   check(`${w} the timer card`, /Just the timer/.test(await txt(page, '.nowc-card[data-name="Buddha"]')) && !!(await page.$('.nowc-card[data-name="Buddha"] [data-action="round-start"]')));
-  check(`${w} the book card`, /chapter note \d+ of \d+/.test(await txt(page, '.nowc-card[data-name="Reading"]')) && /Part 1 of 2 · listen/.test(await txt(page, '.nowc-card[data-name="Reading"]')));
+  check(`${w} the book card`, /chapter note \d+ of \d+/.test(await txt(page, '.nowc-card[data-name="Reading"]')) && /One sitting/.test(await txt(page, '.nowc-card[data-name="Reading"]')) && /3 quick questions/.test(await txt(page, '.nowc-card[data-name="Reading"]')));
   check(`${w} the old day list and book card are gone`, !(await page.$(".day-list")) && !(await page.$(".home-book")));
   check(`${w} "Something else?" is one line`, !!(await page.$(".now-idle.is-compact form.quick #q-name")) && !(await page.$(".now-idle #q-cat")));
   await page.click('[data-action="cards-move"][data-v="1"]'); await new Promise(r => setTimeout(r, 900)); await page.clock.runFor(100);   // smooth scrolling runs on real time

@@ -1,0 +1,38 @@
+{
+  "_about": "Multiple-choice questions for book sittings: listen to the chapter, then answer these. Per lesson id, each question has q, o (options, the first one is the right answer: the build shuffles them), and why (one line, shown after you pick). Written from the chapter notes in articles/book-*.md, checked against the audiobook.",
+  "A01": [
+    {"q": "Getting 1% better every day for a year leaves you about how much better?", "o": ["About 37 times better", "About 3.7 times better", "About 365 times better"], "why": "Small gains compound: 1.01 to the power 365 is about 37. Getting 1% worse each day takes you down to nearly zero."},
+    {"q": "Why does Clear say goals don't separate winners from losers?", "o": ["Winners and losers usually have the same goals", "Winners set bigger goals than losers", "Goals only work when they're written down"], "why": "Every Olympian wants gold. What differs is the system, what they do every day: you fall to the level of your systems."},
+    {"q": "What does the ice cube that only melts at 32°F stand for?", "o": ["Early effort looks wasted, but it's stored, not lost", "Most habits stop working once you reach a target", "Change has to be dramatic to make a difference"], "why": "The plateau of latent potential: from 25°F to 31°F nothing seems to happen, then it melts. Most people quit in that valley of disappointment."}
+  ],
+  "A02": [
+    {"q": "Offered a cigarette, why does “No thanks, I'm not a smoker” beat “No thanks, I'm trying to quit”?", "o": ["It speaks from a new identity, not a goal", "It's more polite to the person offering", "It avoids having to explain why"], "why": "Identity-based habits: the first person still sees themselves as a smoker trying to stop. Lasting change starts with who you believe you are."},
+    {"q": "What does Clear mean by “every action is a vote”?", "o": ["Each time you do a habit, it's evidence for the person you're becoming", "You should ask people you trust to vote on your habits", "One bad day cancels out a week of good ones"], "why": "You don't need every vote, just a majority. Small wins are the proof that slowly changes what you believe about yourself."},
+    {"q": "The four steps of every habit, in order, are:", "o": ["Cue, craving, response, reward", "Cue, response, craving, reward", "Craving, cue, reward, response"], "why": "The cue triggers a craving, the craving drives the response, the response gets the reward. That gives the four laws: obvious, attractive, easy, satisfying."}
+  ],
+  "A03": [
+    {"q": "In the exercise study Clear cites, what made people most likely to exercise every week?", "o": ["Writing “I will exercise on [day] at [time] in [place]”", "Reading about the health benefits of exercise", "Telling a friend they planned to exercise more"], "why": "An implementation intention: 91% of those who wrote it down exercised at least weekly, against about 35 to 38% of the others."},
+    {"q": "In habit stacking, what is the cue for the new habit?", "o": ["A habit you already do every day", "An alarm on your phone", "How motivated you feel that morning"], "why": "“After [current habit], I will [new habit].” The routine you already have becomes the trigger."},
+    {"q": "Most soldiers who used heroin in Vietnam stopped once they were home. What does Clear take from that?", "o": ["Changing your surroundings removes the cues that trigger a habit", "Addiction is mostly a question of willpower", "Bad habits fade on their own with time"], "why": "Only about 5% relapsed within a year: the surroundings that cued the habit were gone. People with great self-control mostly just avoid temptation."}
+  ],
+  "A04": [
+    {"q": "When does dopamine rise most, according to Clear?", "o": ["When you expect a reward, before you get it", "Only after you've got the reward", "When you avoid a punishment"], "why": "Wanting drives action: dopamine spikes in anticipation. That's why making a habit attractive gets you to do it."},
+    {"q": "A student rigged an exercise bike so Netflix only played while pedalling. What is that called?", "o": ["Temptation bundling", "Habit stacking", "A commitment device"], "why": "Temptation bundling: pair something you need to do with something you want to do."},
+    {"q": "Which change of words makes a hard habit feel more attractive?", "o": ["“I have to go for a run” becomes “I get to go for a run”", "“I'll run tomorrow” becomes “I'll run today”", "“I should run” becomes “I must run”"], "why": "Reframing: the habit becomes a chance you have, not a burden. How a habit feels comes from the story you tell about it."}
+  ],
+  "A05": [
+    {"q": "In the photography class, which group took the best photos?", "o": ["The group graded on how many photos they took", "The group graded on one perfect photo", "Both groups did about the same"], "why": "The quantity group learned by doing while the quality group theorised. Action beats motion."},
+    {"q": "What is the two-minute rule?", "o": ["Scale a new habit down until it takes two minutes to start", "Do any task that takes under two minutes straight away", "Rest two minutes between repetitions"], "why": "“Read before bed” becomes “read one page”. Master showing up first: a habit has to exist before it can be improved."},
+    {"q": "A habit becomes automatic through…", "o": ["…how many times you repeat it", "…exactly 21 days of practice", "…how long you spend on it each time"], "why": "Frequency, not time. The question isn't “how many days?” but “how many times?”."}
+  ],
+  "A06": [
+    {"q": "What is Clear's cardinal rule of behaviour change?", "o": ["What is immediately rewarded is repeated; what is immediately punished is avoided", "Never change more than one habit at a time", "A habit needs a big reward at the end to last"], "why": "Our brains favour now over later. Good habits pay off later, so they need a small reward in the moment."},
+    {"q": "What does “never miss twice” mean?", "o": ["Missing once is fine, as long as you're back at it next time", "After two misses, start the habit again from scratch", "Do each habit twice a day so a miss doesn't matter"], "why": "Missing once is an accident; missing twice starts a new habit. On a bad day, do a smaller version."},
+    {"q": "The young stockbroker moved a paper clip from one jar to the other after each…", "o": ["…sales call", "…hour worked", "…sale closed"], "why": "The paper clip strategy: seeing the progress is a reward in itself, and it counts the action you control, not the result."}
+  ],
+  "A07": [
+    {"q": "Michael Phelps and Hicham El Guerrouj are very different heights. What do they share?", "o": ["The same leg length: they wear the same inseam", "The same training schedule", "The same body weight"], "why": "Phelps has short legs and a long torso, ideal for swimming. Genes don't decide your destiny, but they decide where you have an edge."},
+    {"q": "The Goldilocks rule says motivation peaks when a task is…", "o": ["…right at the edge of your current ability", "…easy enough to do without thinking", "…as hard as you can possibly manage"], "why": "Not too easy, not too hard: too easy is boring, too hard is discouraging."},
+    {"q": "According to Clear, the greatest threat to success is…", "o": ["…boredom", "…failure", "…a lack of talent"], "why": "Professionals stick to the schedule; amateurs let life get in the way. Learn to love doing the same thing again."}
+  ]
+}

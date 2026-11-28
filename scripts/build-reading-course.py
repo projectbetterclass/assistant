@@ -158,6 +158,14 @@ POD = {"O01": ("Part 1 (episode 579), then Part 2 up to 16:37", "1"),
        "W01": ("Parts 1 and 2 (episodes 938 and 939)", "1"), "W02": ("Part 3 (episode 940)", "3"), "W03": ("Part 4 (episode 941)", "4"),
        "W04": ("Part 5 (episode 942)", "5"), "W05": ("Part 6 (episode 943)", "6"), "W06": ("Part 7 (episode 944)", "7"),
        "W07": ("Parts 8 and 9 (episodes 945 and 946)", "8")}
+import random
+QUIZ = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "book-quiz.json"), encoding="utf-8")).items() if not k.startswith("_")}
+def quiz_for(lid):
+    out = []
+    for j, q in enumerate(QUIZ.get(lid, [])):
+        order = list(range(len(q["o"]))); random.Random("%s-%d" % (lid, j)).shuffle(order)
+        out.append({"q": q["q"], "o": [q["o"][k] for k in order], "a": order.index(0), "why": q["why"]})
+    return out
 def bare(h): return re.sub(r"^(?:Chapters?|Ch\.)\s*[\d–-]+:\s*", "", h).strip()
 def cap(s): return s[:1].upper() + s[1:]
 for book, letter, desc in BOOKS_IN_ORDER:
@@ -182,6 +190,8 @@ for book, letter, desc in BOOKS_IN_ORDER:
             do, judge = (ap["task"].split(" Judge: ", 1) + [""])[:2]
             task = ("Listen to %s, pausing to say each idea back. Then, from memory: %s End with one action for tomorrow, as ‘After I …, I will …’." % (src, do)
                     + (" Judge: " + judge if judge else ""))
+        elif QUIZ.get(lid):
+            task = ("Listen to %s, with the map in mind. Then answer %d quick questions on it. Nothing to write." % (src, len(QUIZ[lid])))
         else:
             task = ("Before you press play, guess what this part says about ‘%s’. Listen to %s, pausing to say each idea back. Then, from memory, write the idea in your own words and one action for tomorrow, as ‘After I …, I will …’. Judge: which line of it would change what you do this week?" % (title, src))
         terms = [it[0].rstrip(".") for w in walk for it in w.get("l", []) if isinstance(it, list)][:5]   # the note's key terms, in bold
@@ -198,7 +208,8 @@ for book, letter, desc in BOOKS_IN_ORDER:
         lw.append({"h": "Your turn: %s" % part, "p": (["Play %s, with the map above in mind. Then say the idea in one line." % src,
                                                       "It’s free in Alex Hormozi’s podcast, The Game, on Spotify or any podcast app: search “%s Part %s”." % (SERIES[letter], pod[1])] if pod else
                                                      ["Play %s, %s, in the audiobook, with the map above in mind. Then say the idea in one line." % (book, part)]) + [
-                                                     ("Next, use it on your idea: Intensity Applied, or whichever idea you’d most like to build." if ap else act + " Write it as ‘After I …, I will …’, small enough to do in two minutes.")]})
+                                                     ("Next, use it on your idea: Intensity Applied, or whichever idea you’d most like to build." if ap else
+                                                      ("Then answer the %d questions in step 2." % len(QUIZ[lid])) if QUIZ.get(lid) else act + " Write it as ‘After I …, I will …’, small enough to do in two minutes.")]})
         key = (ap["key"] if ap else []) + [{"t": "The chapter in short", "l": pts[:6] or [teach]}] + ([{"t": "The idea worth keeping", "l": [idea]}] if idea else [])
         les = dict(id=lid, rung=book, stage_name=meta.get("part", "") or ("Note %d" % n), concept=title, estimateMin=30, teach=teach, task=task, co=book, rev=book,
                    walk=lw, key=key,
@@ -206,10 +217,15 @@ for book, letter, desc in BOOKS_IN_ORDER:
                    rtask=(ap["rtask"][:1].upper() + ap["rtask"][1:]) if ap else "From memory: this chapter’s idea in two lines, and the action you chose. Did it stick?",
                    rkey=ap["rkey"] if ap else [{"t": "Short answer", "l": [idea or teach]}],
                    read=[("Listen: %s %s, free in The Game podcast" % (SERIES[letter], pod[0])) if pod else "Listen: %s, %s, in the audiobook" % (book, part), "Or read: the chapter note, under ‘Can’t listen now?’ in step 2"])
+        if QUIZ.get(lid):
+            les["quiz"] = quiz_for(lid); les["rtask"] = "The same %d questions, without the notes." % len(QUIZ[lid])
         if i: les["thread"]["b"] = "%s%02d · %s" % (letter, ns[i - 1][0] % 100, plain(ns[i - 1][1]["title"]))
         elif BOOK_L: les["thread"]["b"] = "the previous book, %s" % BOOK_L[-1]["co"]
         BOOK_L.append(les)
 assert set(APPLY) <= {x["id"] for x in BOOK_L}, "a product lesson's chapter is missing from the shelf"
+assert set(QUIZ) <= {x["id"] for x in BOOK_L}, "questions for a chapter that isn't on the shelf"
+for k, qs in QUIZ.items():
+    for q in qs: assert q["q"] and len(q["o"]) >= 3 and len(set(q["o"])) == len(q["o"]) and q["why"], (k, q)
 for x in BOOK_L:   # a chapter keeps to its own book: no pointers to other lessons in what it shows
     for sec in x["walk"] + [s for w in x["walk"] for s in w.get("fold", [])]:
         for t in [sec.get("h", "")] + sec.get("p", []) + [" ".join(q) if isinstance(q, list) else q for q in sec.get("l", [])]:
