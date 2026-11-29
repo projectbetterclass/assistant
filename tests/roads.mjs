@@ -59,7 +59,7 @@ for (const w of [402, 1280]) {
   await page.evaluate(() => { const b = document.createElement("button"); b.setAttribute("data-action", "goal-open"); b.setAttribute("data-id", "goal_biz"); document.getElementById("root").appendChild(b); b.click(); });
   await page.clock.runFor(100);
   const v = await txt(page, ".view");
-  check("Business goal page: both shelves", (await page.$$(".rd-entry")).length === 2 && /Alex & Leila Hormozi/.test(v) && /The research: making money with AI/.test(v), v.slice(0, 200));
+  check("Business goal page: both shelves", (await page.$$('.rd-entry[data-action="rd-list"]')).length === 2 && /Alex & Leila Hormozi/.test(v) && /The research: making money with AI/.test(v), v.slice(0, 200));
   check("Business goal page: the idea board", /Your ideas/.test(v) && !!(await page.$("#ideas-sec")));
   check("no errors (Business goal page)", errors.length === 0, errors.join(" | "));
   await ctx.close();
