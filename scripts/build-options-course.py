@@ -103,7 +103,7 @@ lesson("Long", "Earnings and IV crush", "Why the stock can rise and your option 
 
 # ---------- VI Plan ----------
 lesson("Plan", "Position sizing", "Small enough that one loss can’t sink you",
-  "Henry sizes most trades at 2–5% of the portfolio, spreads at 1–3% and never above 5%, and iron condors at 5–10% together, and stops adding to one stock at about 10%. For a sold put, size by what you’d lose in a crash, not by the margin your broker asks for. Henry argues a tiny account can take bigger bets; that holds for learning money, not for money you need. Your Trading branch already has the rule that matters most: decide your trading money (an amount you can afford to lose, kept apart from your FIRE investments) and risk at most 1% of it on one trade.",
+  "Henry sizes most trades at 2–5% of the portfolio, spreads at 1–3% and never above 5%, and iron condors at 5–10% together, and stops adding to one stock at about 10%. For a sold put, size by what you’d lose in a crash, not by the margin your broker asks for. Henry argues a tiny account can take bigger bets; that holds for learning money, not for money you need. Your Trading branch already has the rule that matters most: decide your trading money (an amount you can afford to lose, kept apart from your savings) and risk at most 1% of it on one trade.",
   "With your trading money from the Trading branch, write the most you’d lose on one trade, the most in one stock, and the most in spreads and condors together. Then check each paper trade from this course against those limits, starting with a SPY spread. Judge: which ones would you have to shrink?",
   "SPY", "QQQ", ["H13", "H15"],
   [W("L4q9k4J4t9c", "2–5% per position, and why size depends on the account"), W("X9ibF2v1RKA", "options as a way to control risk, with a collar")])
@@ -113,8 +113,8 @@ lesson("Plan", "Your paper-trading plan", "Fifty journaled trades before real mo
   "KO", "PEP", ["H14"],
   [W("hiEv_Ra3thg", "the whole playbook in one course, from the Greeks to the wheel")])
 lesson("Plan", "Judging Henry", "Keep the method, discount the marketing",
-  "Henry’s rules are concrete and conservative: cash-secured, about 30 delta, about 30 days, roll for a credit, small sizes. Keep those. Discount the headlines. A weekly 2% multiplied up to 96% a year assumes no losing weeks and no fall in the shares you get assigned. The income figures come from Henry’s own portfolio, and the channel sells a paid Discord and coaching. Henry is also open about losses, like that $200,000 spread. The research Henry cites, put-selling earning about what the index earns with smaller drops, is the fairest expectation. Your FIRE plan assumes 5% a year above inflation; an options plan that needs far more than that needs luck.",
-  "Pick one headline from Henry’s titles (say, $8,000 a month selling puts) and rebuild it on SPY: the capital it needs at 2% a month, and what happens to that year if, one month, the market drops 20% and you’re assigned. Judge: what return would you write into your FIRE plan for options, and why?",
+  "Henry’s rules are concrete and conservative: cash-secured, about 30 delta, about 30 days, roll for a credit, small sizes. Keep those. Discount the headlines. A weekly 2% multiplied up to 96% a year assumes no losing weeks and no fall in the shares you get assigned. The income figures come from Henry’s own portfolio, and the channel sells a paid Discord and coaching. Henry is also open about losses, like that $200,000 spread. The research Henry cites, put-selling earning about what the index earns with smaller drops, is the fairest expectation: roughly the index’s long-run 5% a year above inflation. A plan that needs far more than that needs luck.",
+  "Pick one headline from Henry’s titles (say, $8,000 a month selling puts) and rebuild it on SPY: the capital it needs at 2% a month, and what happens to that year if, one month, the market drops 20% and you’re assigned. Judge: what yearly return would you honestly expect from selling puts, and how does it compare with simply holding SPY?",
   "SPY", "QQQ", ["H13"],
   [W("5BVlq4sTqt8", "small, steady returns, and never a losing month as the goal"), W("L56cWBsbaco", "how a weekly 2% becomes “96% a year”")])
 
@@ -377,10 +377,10 @@ EXTRA["H18"] = dict(
         {"h": "What to discount", "l": ["A weekly 2% multiplied to 96% a year: it assumes no losing weeks and no fall in the shares you’re assigned.", "Income figures from Henry’s own portfolio, on a channel that sells a paid Discord and coaching."]},
         {"h": "Worked: Henry’s Microsoft put", "p": ["Sell the $400 put for $5: break-even $395, $500 collected on $40,000 of cash, 1.25% for the month. Multiply by twelve and it looks like 15% a year; one 20% fall while you’re assigned costs $8,000, more than a year of those premiums."]},
         {"h": "Your turn: one headline", "p": ["Rebuild it on SPY: the capital it needs at 2% a month, and the year with one 20% fall while assigned."]}],
-  need=[pq("SPY"), {"k": "Your FIRE plan’s return", "v": "5% a year above inflation"}],
+  need=[pq("SPY"), {"k": "The index’s long-run return", "v": "about 5% a year above inflation", "n": "What holding SPY has earned over the long run, after inflation: the bar to beat."}],
   key=[{"t": "Check it: ‘$8,000 a month’", "l": ["At 2%% a month it needs %s of cash: about %d SPY puts at %s." % (usd(CAP_8K), round(CAP_8K / (PX["SPY"] * 100)), usd(PX["SPY"], 2)),
         "Twelve good months: $96,000. One 20%% fall while assigned: −%s. The year nets about %s, %s on the capital: below the index, with more work and the same crash risk." % (usd(CAP_8K * 0.2), usd(96000 - CAP_8K * 0.2), "%.0f%%" % ((96000 - CAP_8K * 0.2) / CAP_8K * 100)),
-        "For your FIRE plan: write in no more than the index’s return for options, 5% above inflation; a plan that needs far more needs luck."]}],
+        "A fair expectation for selling puts: about the index’s return, 5% a year above inflation, with smaller drops. A plan that needs far more needs luck."]}],
   thread={"b": "H17 · your paper-trading plan", "n": "fifty paper trades, then your go/no-go test"},
   rtask="QQQ: ‘1% a week selling puts’. What does a year look like with one 25% fall while assigned?",
   rkey=[{"t": "Short answer", "l": ["52% a year on paper; one 25% fall while assigned takes half of it back, before any other losing week."]}])

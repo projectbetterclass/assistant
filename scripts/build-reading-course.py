@@ -236,7 +236,7 @@ L = BOOK_L + L
 C = course({"goal_id": "goal_read", "key": "read", "title": "Your books, one chapter a sitting", "azTitle": "Your books, A → Z",
      "rungs": BOOK_RUNGS + ["Read better"],
      "rungDesc": BOOK_DESC + ["the reading techniques: a time and a place, priming, sprints, PACER, maps, retrieval, the next book"],
-     "blurb": "One chapter per sitting, made for the audiobook, in Justin Sung’s four steps: guess what it says and look at its map, listen with the map in mind and pause to say each idea back, write it from memory, then check it. A chapter longer than today’s slot runs in two halves: listen one day, write and check the next. The Zero to One and Mom Test chapters ask you to use them on your own idea (they used to be the Building products course). The reading techniques come last, under Read better.",
+     "blurb": "One chapter per sitting, made for the audiobook: look at the chapter’s map, listen with it in mind, then answer 3 quick questions. Nothing to write. Get all three right and the chapter comes back in about 10 days, to check it stuck; miss one and it comes back in about 3. The reading techniques come last, under Read better.",
      "allDone": "now add the next book to your shelf. 📖",
      "soon": [{"t": b, "d": d, "w": SOON_WHERE.get(b, "")} for b, _, d in BOOKS_IN_ORDER if b not in BOOK_RUNGS],
      "revWord": "the same chapter, a week on",

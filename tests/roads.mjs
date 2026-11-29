@@ -54,5 +54,15 @@ for (const w of [402, 1280]) {
   check("no errors (logs)", errors.length === 0, errors.join(" | "));
   await ctx.close();
 }
+{ // the Business goal page: both shelves (the Hormozi videos and the research), and the idea board that came with Building products
+  const { page, errors, ctx } = await openPage(browser, { width: 402, time: T, view: "goals" });
+  await page.evaluate(() => { const b = document.createElement("button"); b.setAttribute("data-action", "goal-open"); b.setAttribute("data-id", "goal_biz"); document.getElementById("root").appendChild(b); b.click(); });
+  await page.clock.runFor(100);
+  const v = await txt(page, ".view");
+  check("Business goal page: both shelves", (await page.$$(".rd-entry")).length === 2 && /Alex & Leila Hormozi/.test(v) && /The research: making money with AI/.test(v), v.slice(0, 200));
+  check("Business goal page: the idea board", /Your ideas/.test(v) && !!(await page.$("#ideas-sec")));
+  check("no errors (Business goal page)", errors.length === 0, errors.join(" | "));
+  await ctx.close();
+}
 await browser.close();
 process.exit(summary("roads") ? 1 : 0);
