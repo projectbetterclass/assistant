@@ -1,18 +1,19 @@
-# Selling AI-built websites and tools to local businesses
+---
+id: ai-13
+channel: Your video library
+shelf: ai
+n: 13
+title: Selling AI-built tools to local businesses: what your video library says
+checked: 2026-11-29
+charts: false
+---
+**The short version.** Sell to local businesses that already pay for customers, sell them more calls and bookings rather than "AI", charge a small monthly fee with little to deliver (or a lot, but not the middle), and win the first ones in person with the work already partly done.
 
-What the youtube-digest library says, in my words, with the videos to go back to.
-
-**How this was made (29 Nov 2026).** `scripts/biz-index.py` read all 2,070 transcripts from the business channels in full: Alex and Leila Hormozi, Greg Isenberg, Starter Story, Riley Brown, Business With Brian, Chris Raroque and The Diary Of A CEO, about 10.9 million words. For each video it counted mentions of local businesses, the services sold to them, prices and ways of finding clients. It then ranked every video by how closely it reads like the best matches, so videos that use different words still come up. The 12 most useful videos were read in depth.
+**How this was made (29 Nov 2026).** scripts/biz-index.py read all 2,070 transcripts from the business channels in full: Alex and Leila Hormozi, Greg Isenberg, Starter Story, Riley Brown, Business With Brian, Chris Raroque and The Diary Of A CEO, about 10.9 million words. For each video it counted mentions of local businesses, the services sold to them, prices and ways of finding clients. It then ranked every video by how closely it reads like the best matches, so videos that use different words still come up. The 12 most useful videos were read in depth.
 
 **The spot check:** 20 randomly picked videos from below rank 300 were read too. None of them added anything about local businesses; two had general points already covered in the books.
 
-**Rebuild the index:**
-
-```
-python3 scripts/biz-index.py ../youtube-digest out.json
-```
-
-It takes about 30 seconds.
+**Rebuild the index:** run scripts/biz-index.py on the library. It takes about 30 seconds, and the next part of this shelf is its top 40.
 
 **A warning on the numbers:** nearly every source is American, so the prices are dollars paid by US businesses. Treat them as a ceiling and a shape, not as a Dutch price list.
 
@@ -71,16 +72,15 @@ It takes about 30 seconds.
 
 ## The videos
 
-1. Greg Isenberg, *The $1,000/hour 1-person AI business*: https://www.youtube.com/watch?v=HKNpCwG3nlc
-2. Greg Isenberg, *My AI agents scrape Google Maps to make $$ in BORING businesses*: https://www.youtube.com/watch?v=A8uAl1wiJBA
-3. Greg Isenberg, *How agencies are printing $1M/Month using this AI Funnel*: https://www.youtube.com/watch?v=AxQ7dMbEgmw
-4. Greg Isenberg, *How Claude Code Ranked Me FIRST on Google*: https://www.youtube.com/watch?v=gWNFna6fgS8
-5. Greg Isenberg, *The 6 Best AI Agency Niches to Make $50K/mo*: https://www.youtube.com/watch?v=6FSih5a5aIA
-6. Alex Hormozi, *Watch This If You Have a Service Business*: https://www.youtube.com/watch?v=jqo0lVveh98
-7. Starter Story, *I Make $50K/Month From This One Widget* (Avenue): https://www.youtube.com/watch?v=mr4YV-9MY0Q
-8. Greg Isenberg, *Making $$$ with Voice AI agents and SaaS*: https://www.youtube.com/watch?v=pYsK9dfUnYA
-9. Greg Isenberg, *Side Hustle King: 6 $60K/Mo Businesses Nobody's Doing*: https://www.youtube.com/watch?v=loNrCpi5dkw
-10. Alex Hormozi, *7 Ways To Get Customers for Free*: https://www.youtube.com/watch?v=qpQvdBFW_yI
-11. Greg Isenberg, *The Most Overlooked $12.5K/mo AI Agent Business Anyone Can Start*: https://www.youtube.com/watch?v=jEUHvkhUD_w
+1. [Greg Isenberg, The $1,000/hour 1-person AI business](https://www.youtube.com/watch?v=HKNpCwG3nlc)
+2. [Greg Isenberg, My AI agents scrape Google Maps to make $$ in BORING businesses](https://www.youtube.com/watch?v=A8uAl1wiJBA)
+3. [Greg Isenberg, How agencies are printing $1M/Month using this AI Funnel](https://www.youtube.com/watch?v=AxQ7dMbEgmw)
+4. [Greg Isenberg, How Claude Code Ranked Me FIRST on Google](https://www.youtube.com/watch?v=gWNFna6fgS8)
+5. [Greg Isenberg, The 6 Best AI Agency Niches to Make $50K/mo](https://www.youtube.com/watch?v=6FSih5a5aIA)
+6. [Alex Hormozi, Watch This If You Have a Service Business](https://www.youtube.com/watch?v=jqo0lVveh98)
+7. [Starter Story, I Make $50K/Month From This One Widget (Avenue)](https://www.youtube.com/watch?v=mr4YV-9MY0Q)
+8. [Greg Isenberg, Making $$$ with Voice AI agents and SaaS](https://www.youtube.com/watch?v=pYsK9dfUnYA)
+9. [Greg Isenberg, Side Hustle King: 6 $60K/Mo Businesses Nobody's Doing](https://www.youtube.com/watch?v=loNrCpi5dkw)
+10. [Alex Hormozi, 7 Ways To Get Customers for Free](https://www.youtube.com/watch?v=qpQvdBFW_yI)
+11. [Greg Isenberg, The Most Overlooked $12.5K/mo AI Agent Business Anyone Can Start](https://www.youtube.com/watch?v=jEUHvkhUD_w)
 
-Named prospects and conversation notes stay out of this repo, because it's public.

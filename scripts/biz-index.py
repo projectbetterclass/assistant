@@ -12,7 +12,7 @@ from sklearn.feature_extraction.text import TfidfVectorizer
 from sklearn.metrics.pairwise import cosine_similarity
 
 LIB = sys.argv[1] if len(sys.argv) > 1 else os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "..", "youtube-digest")
-OUT = sys.argv[2] if len(sys.argv) > 2 else None
+OUT = sys.argv[2] if len(sys.argv) > 2 and not sys.argv[2].startswith("--") else None
 CHANNELS = ["Alex Hormozi", "Leila Hormozi", "Greg Isenberg", "Starter Story", "Riley Brown", "BWB - Business With Brian",
             "Chris Raroque", "The Diary Of A CEO"]
 
@@ -84,3 +84,24 @@ for r in auto[:25]: print("  %3d auto, rank %4d  %-14.14s %s" % (r["counts"]["au
 if OUT:
     json.dump({"about": __doc__.strip().splitlines()[0], "library_videos": len(V), "rows": rows}, open(OUT, "w", encoding="utf-8"), ensure_ascii=False)
     print("index written:", OUT)
+
+# --article PATH [N]: the top N as a part of the research shelf (titles, links and what each covers; no transcript text)
+if "--article" in sys.argv:
+    k = sys.argv.index("--article"); path = sys.argv[k + 1]; N = int(sys.argv[k + 2]) if len(sys.argv) > k + 2 and sys.argv[k + 2].isdigit() else 40
+    NAMES = {"local": "local businesses", "auto": "garages and cars", "trades": "trades", "health_beauty": "salons and clinics", "food": "restaurants",
+             "web": "websites", "booking": "booking", "ai_agent": "phone and AI agents", "reviews_seo": "reviews and SEO", "automation": "automations",
+             "outreach": "finding clients", "ai_build": "building with AI"}
+    lines = ["---", "id: ai-14", "channel: Your video library", "shelf: ai", "n: 14",
+             "title: The video index: the %d most useful business videos for selling to local businesses" % N,
+             "checked: %s" % __import__("datetime").date.today().isoformat(), "charts: false", "---",
+             "**What this is.** All %s business transcripts in your video library, scanned by a script and ranked by how much each one is about selling websites, bookings, phone agents and reviews to local businesses, and how closely it reads like the best of them. Here are the top %d, with what each covers and any prices said out loud (mostly US dollars). The previous part is what the best of them say." % (format(len(rows), ","), N),
+             "", "**How to use it.** Before a pitch to a kind of business, open the two or three videos that cover it. Ask me to rerun the index when the library has grown.", "",
+             "| # | Video | Covers | Prices said |", "|---|---|---|---|"]
+    for r in rows[:N]:
+        n = r["words"]; per = {g: r["counts"][g] * 1000 / n for g in NAMES}
+        tags = [NAMES[g] for g in sorted(NAMES, key=lambda g: -per[g]) if per[g] >= 0.6 and r["counts"][g] >= 4][:4]
+        t = r["title"].replace("|", "–").replace("[", "(").replace("]", ")")
+        lines.append("| %d | [%s](%s) · %s | %s | %s |" % (r["rank"], t, r["url"], r["channel"].replace("BWB - Business With Brian", "Business With Brian"),
+                                                         ", ".join(tags) or "general", "; ".join(r["money"][:3]) or "none"))
+    open(path, "w", encoding="utf-8").write("\n".join(lines) + "\n")
+    print("article written:", path)
