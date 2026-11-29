@@ -569,6 +569,71 @@ h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;text-wrap:bala
 .nowc-bz{display:flex;flex-wrap:wrap;gap:6px;margin:2px 0 6px}
 .ar-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:2px}
 .ar-link{border:0;background:none;padding:0;font:inherit;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;text-align:left}
+/* the roads on the Goals tab */
+.rm{display:flex;flex-direction:column;gap:2px;text-align:left;width:100%;font:inherit;color:var(--ink);cursor:pointer}
+.rm:hover{border-color:var(--accent)}
+.rm-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.rm-n{display:flex;align-items:center;gap:8px;font-weight:700;font-size:15.5px}
+.rm-st{font-size:12px;font-weight:600;color:var(--muted);white-space:nowrap;font-variant-numeric:tabular-nums}
+.rm-track{position:relative;display:flex;justify-content:space-between;margin:12px 2px 30px}
+.rm-line{position:absolute;left:7px;right:7px;top:6px;height:2px;background:var(--line-strong)}
+.rm-ms{position:relative;width:14px;display:flex;justify-content:center}
+.rm-ms i{width:14px;height:14px;border-radius:50%;background:var(--surface);border:2px solid var(--line-strong);z-index:1}
+.rm-ms.is-d i{background:var(--good);border-color:var(--good)}
+.rm-ms.is-c i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.rm-ms span{position:absolute;top:19px;width:60px;font-size:10px;line-height:1.15;color:var(--muted);text-align:center}
+.rm-ms:first-of-type span{left:-2px;text-align:left}
+.rm-ms:last-child span{right:-2px;text-align:right}
+.rm-ms.is-c span{color:var(--accent);font-weight:700}
+.rm-next{font-size:13px;line-height:1.4;color:var(--muted)}
+.rm-next b{color:var(--ink)}
+.rm-pg{font-family:var(--font-mono);font-size:11.5px;color:var(--ink)}
+.rm-now{font-size:12.5px;line-height:1.4;color:var(--muted);margin-top:3px}
+.rm-meta{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);margin-top:3px}
+.rm-meta.is-w{color:var(--warn)}
+.rm-main .fire-line{margin-top:8px}
+/* a road, tapped open */
+.rdm-h{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.rd-road{display:flex;flex-direction:column;padding:16px 14px 4px}
+.rd-tier{display:grid;grid-template-columns:24px minmax(0,1fr);gap:0 10px}
+.rd-rail{display:flex;flex-direction:column;align-items:center}
+.rd-rail i{width:16px;height:16px;border-radius:50%;border:2px solid var(--line-strong);background:var(--surface);margin-top:2px;flex:none}
+.rd-rail b{flex:1;width:2px;background:var(--line-strong);margin:2px 0}
+.rd-tier.is-d .rd-rail i{background:var(--good);border-color:var(--good)}
+.rd-tier.is-c .rd-rail i{background:var(--accent);border-color:var(--accent);box-shadow:0 0 0 4px var(--accent-soft)}
+.rd-tb{padding-bottom:16px;min-width:0}
+.rd-tt{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:14.5px}
+.rd-tt span{font-weight:500;font-size:12px;color:var(--muted);white-space:nowrap}
+.rd-tier.is-c .rd-tt{color:var(--accent)}
+.rd-here,.rd-done{display:inline-block;font-size:10.5px;font-weight:700;letter-spacing:.06em;text-transform:uppercase;border-radius:99px;padding:2px 8px;margin-top:5px}
+.rd-here{color:#fff;background:var(--accent)}
+.rd-done{color:var(--good);background:var(--good-soft)}
+.rd-row{font-size:12.5px;color:var(--muted);line-height:1.45;margin-top:4px}
+.rd-row b{color:var(--ink);font-weight:600}
+.rd-box{background:var(--surface-2);border-radius:10px;padding:9px 10px;margin-top:7px;font-size:12.5px;line-height:1.45}
+.rd-btns{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+.rd-prog{display:flex;gap:2px;height:6px;margin:2px 0 6px}
+.rd-prog i{flex:1;border-radius:99px;background:var(--line)}
+.rd-prog i.d{background:var(--good)}
+.rd-tick{display:inline-block;margin-top:7px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:99px;padding:4px 11px;font:inherit;font-size:12px;font-weight:600;cursor:pointer}
+.rd-goal{border:0;background:none;padding:6px 2px;font:inherit;font-size:13px;font-weight:600;color:var(--accent);cursor:pointer;text-align:left}
+.rl{display:flex;flex-direction:column;gap:8px}
+.rl-h{display:flex;justify-content:space-between;gap:10px;font-size:14px}
+.rl-h span{font-family:var(--font-mono);font-size:11.5px;color:var(--muted)}
+.rl-f{display:flex;flex-wrap:wrap;gap:6px}
+.rl-f .field{flex:1 1 160px;min-width:0}
+.rl-f .field-est{flex:0 1 150px}
+.rl-l{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:4px}
+.rl-e{display:flex;align-items:center;gap:8px;font-size:13px;padding:5px 0;border-top:1px solid var(--line)}
+.rl-x{flex:1;min-width:0;overflow-wrap:anywhere}
+.rl-v,.rl-d{font-family:var(--font-mono);font-size:11.5px;color:var(--muted);white-space:nowrap}
+.rl-v{color:var(--ink)}
+.rl-st{border:1px solid var(--line-strong);background:var(--surface-2);border-radius:99px;padding:2px 9px;font:inherit;font-size:11.5px;font-weight:600;cursor:pointer}
+.rl-st.is-interview{border-color:var(--accent);color:var(--accent)}
+.rl-st.is-offer{border-color:var(--good);color:var(--good)}
+.rl-st.is-no{color:var(--muted)}
+.rl-del{border:0;background:none;color:var(--muted);font-size:16px;cursor:pointer;padding:0 4px}
+.rl-none{font-size:12.5px;color:var(--muted)}
 .ar-books{display:flex;flex-direction:column;gap:6px}
 .ar-books-h{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .ar-books ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
@@ -1695,7 +1760,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
   var DEEP_TARGET_MIN=120;
   var DAY_MOMENTS=[["wake","After waking up","07:30"],["breakfast","After breakfast","08:00"],["commute","On the way to class or work","08:30"],["lunch","After lunch","12:30"],
     ["home","After class or work","17:30"],["dinner","After dinner","19:00"],["bed","Before bed","22:30"]];   // the moments you can stack your round on, until you rename them
-  var DAY_STARTER={goal_invest:"breakfast",goal_build:"breakfast",goal_biz:"lunch",goal_fire:"lunch",goal_career:"home",goal_trade:"home",goal_read:"bed",muyi5ymrd1huk:"bed"};   // one tap to begin with, then change it: two things per moment
+  var DAY_STARTER={goal_invest:"breakfast",goal_biz:"lunch",goal_fire:"lunch",goal_career:"home",goal_trade:"home",goal_read:"bed",muyi5ymrd1huk:"bed"};   // one tap to begin with, then change it: two things per moment
   var DAILY_MIN=30;   // your ~30 min a day of curriculum (declared up here: the first render runs before later code)
   var SES_STAGES=[["prime","Guess",3],["encode","Learn",17],["retrieve","Write",6],["reflect","Check",4]];   // one sitting, in Justin Sung's order (prime, encode, retrieve, reflect) in plain words — adds up to DAILY_MIN
   /* the daily round: on weekdays every daily thing gets the same short target (state.dayRound.weekday, the user's 14 minutes); weekends keep the longer ones */
@@ -1934,14 +1999,47 @@ button.step-name:hover .step-nm{color:var(--accent)}
       lead:"Their videos on starting and selling a service, as short reads in the order you’d use them: getting started, what to sell, your first clients, the offer, the price, the close, then growing. Each ends with one thing to try this week."},
     books:{goal:"goal_read",title:"Your bookshelf",entry:"Your bookshelf",kind:"book",
       lead:"Chapter notes in my words, to read next to the book: what the chapter argues, the idea worth keeping, and a question to try on your own work. A companion to the book, not a replacement."},
-    ai:{goal:"goal_ai",title:"Making money with AI",entry:"The research: making money with AI",kind:"report",
+    ai:{goal:"goal_biz",title:"Making money with AI",entry:"The research: making money with AI",kind:"report",
       lead:"The research on making money with AI from the Netherlands, in fourteen short parts: what Hormozi and 187 founders show, the Dutch market and its rules, your options scored, three worked offers, the money, your time and the path, then what your video library says about selling to local businesses, and its index. Your first 30 days are the pieces on this branch."}
   };
   /* a branch's whole journey as a tech tree: each tier is one of its steps (a tier without a step is for later), with what it teaches,
      what it costs in hours and euros, the gate to the next tier and what it earns. Hours logged on a tier's pieces fill it, like XP.
      h: [low, high] hours, mid: the base case when the range is wide, guess: my estimate rather than the research's numbers */
+  var ROAD_LOGS={
+    roles:{h:"Roles you could go for",ph:"A role, e.g. supply chain analyst"},
+    apps:{h:"Applications",ph:"Company and role",st:["sent","interview","offer","no"]},
+    watch:{h:"Watchlist",ph:"Company",num:"Your value per share",unit:""},
+    hold:{h:"Holdings",ph:"What you hold, e.g. a world index fund",num:"% of your portfolio",unit:"%"},
+    trades:{h:"Demo trade journal",ph:"Pair and setup, e.g. EUR/USD breakout",num:"Result in R (−1 = lost your risk)",unit:"R"}
+  };
+  var ROADS={
+    goal_biz:{tree:true,logs:[]},
+    goal_fire:{fire:true,logs:[]},
+    goal_invest:{logs:["watch","hold"],stages:[
+      {k:"course",l:"The course",s:"Course",t:"The valuation lessons, all of them.",by:"course",goals:["goal_invest"]},
+      {k:"value1",l:"Value one firm",s:"Value 1",t:"One company valued end to end, with your own numbers, on your watchlist.",by:"log",log:"watch",n:1},
+      {k:"watch5",l:"Watchlist of 5",s:"Watch 5",t:"Five companies, each with the value you worked out.",by:"log",log:"watch",n:5},
+      {k:"buy1",l:"First buy",t:"Your first holding, bought by your own rules.",by:"log",log:"hold",n:1},
+      {k:"year",l:"A year of decisions",s:"1 year",t:"A year since your first holding, each decision written down and looked back on.",by:"tick"}]},
+    goal_career:{logs:["roles","apps"],stages:[
+      {k:"course",l:"The courses",s:"Courses",t:"The career lessons, then Power BI.",by:"course",goals:["goal_career","goal_pbi"]},
+      {k:"roles",l:"8 roles",t:"Eight roles you could go for, from classmates, alumni and job sites.",by:"log",log:"roles",n:8},
+      {k:"cv",l:"CV ready",s:"CV",t:"Your CV and LinkedIn done, and read by someone in the field.",by:"tick"},
+      {k:"sent",l:"10 sent",t:"Ten applications out.",by:"log",log:"apps",n:10},
+      {k:"intv",l:"Interviews",s:"Interview",t:"Your first interview.",by:"log",log:"apps",n:1,st:["interview","offer"]},
+      {k:"offer",l:"Offer",t:"An offer you’d sign.",by:"log",log:"apps",n:1,st:["offer"]}]},
+    goal_trade:{logs:["trades"],stages:[
+      {k:"fx",l:"Forex",t:"The forex lessons.",by:"course",goals:["goal_fx"]},
+      {k:"opt",l:"Options",t:"The options lessons.",by:"course",goals:["goal_opt"]},
+      {k:"demo",l:"Demo account",s:"Demo",t:"A demo account opened, with play money only.",by:"tick"},
+      {k:"t50",l:"50 trades",t:"Fifty demo trades in your journal.",by:"log",log:"trades",n:50},
+      {k:"go",l:"Go / no-go",s:"Go/no-go",t:"Over your last 50 demo trades, the average result is above 0 R: your rules make money before costs.",by:"go"},
+      {k:"real",l:"Real money",s:"Real",t:"A small real account, with money you can afford to lose.",by:"tick"}]},
+    goal_read:{books:true,logs:[]}
+  };
+  var BOOK_SHORT={"Atomic Habits":"Habits","Eat That Frog!":"Frog","The Richest Man in Babylon":"Babylon","Zero to One":"0 to 1","The Mom Test":"Mom Test","$100M Offers":"Offers","$100M Leads":"Leads","$100M Money Models":"Models"};
   var TREES={
-    goal_ai:{reach:"IV",reachEur:"about €325",lead:"Making money with AI, from your first interview to buying a firm: what each tier teaches, costs and earns. Hours you log on a tier's pieces fill its bar. The costs come from the research (part 9 and part 10); tier IV's hours are my guess.",
+    goal_biz:{reach:"IV",reachEur:"about €325",lead:"Making money with AI, from your first interview to buying a firm: what each tier teaches, costs and earns. Hours you log on a tier's pieces fill its bar. The costs come from the research (part 9 and part 10); tier IV's hours are my guess.",
       tiers:[
         {n:"I",step:"ai_disc",name:"Discover",when:"Months 1–2",h:[20,25],month:11,eur:"€0",
           teaches:["Interviewing owners without pitching (The Mom Test)","Choosing a niche by numbers: customers × profit × ease","Who you may phone in the Netherlands","Spotting one weekly task that costs hours"],
@@ -2000,7 +2098,8 @@ button.step-name:hover .step-nm{color:var(--accent)}
   var FILE_STOP=" the and for with from that this into make making money want someone who has have opportunity hourly rate plan my your achieve better understanding become becoming long term minutes minute day days daily week weekly ";
   var COST_EVERY=[["","Not sure yet",0],["once","Once, not again",0],["w1","Every week",7],["w2","Every 2 weeks",14],["m1","Every month",30.4375],["m2","Every 2 months",60.875],["m3","Every 3 months",91.3125],["m6","Every 6 months",182.625],["y1","Every year",365.25]];   // days between buys   // 5% a year after inflation: a stock-heavy portfolio's long-run average, not a promise
   var VIEW_KEY="wmtw_view";
-  function loadView(){try{var v=localStorage.getItem(VIEW_KEY);return (v==="lessons"||v==="goals"||v==="projects"||v==="review"||v==="curriculum"||v==="reading"||v==="goal"||v==="tree"||v==="toolbox")?v:"now";}catch(e){return "now";}}
+  function loadRoad(){try{return localStorage.getItem("wmtw_road")||null;}catch(e){return null;}}
+  function loadView(){try{var v=localStorage.getItem(VIEW_KEY);return (v==="lessons"||v==="goals"||v==="projects"||v==="review"||v==="curriculum"||v==="reading"||v==="goal"||v==="tree"||v==="toolbox"||v==="road")?v:"now";}catch(e){return "now";}}
   var GOAL_KEY="wmtw_goal";   // the goal page you're on — survives the reload after a publish
   function loadGoalId(){try{return localStorage.getItem(GOAL_KEY)||null;}catch(e){return null;}}
   var CV_KEY="wmtw_cv_goal";   // which track's A → Z you opened — survives the reload after a publish
@@ -2017,7 +2116,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
   function loadSes(){try{var s=JSON.parse(localStorage.getItem(SES_KEY)||"null");if(s&&s.tid&&s.d&&Date.now()-(s.at||0)<2*86400000)return s;}catch(e){}return null;}
   var DEC_KEY="wmtw_dec_draft";   // an unfinished call survives a reload — e.g. you switched apps to look up the price
   function loadDecDraft(){try{var s=JSON.parse(localStorage.getItem(DEC_KEY)||"null");if(s&&s.d&&s.gid&&Date.now()-(s.t0||0)<3*86400000)return s;}catch(e){}return null;}
-  var ui={looseOpen:false, fireOpen:{}, costOpen:{}, spendMonth:{}, tgtOpen:{}, spFire:{}, rcpt:null, fileOpen:{}, docOpen:{}, refShow:{}, addOpen:false, goalOpen:false, actionOpen:{}, noteOpen:{}, cueOpen:{}, idOpen:{}, repOpen:{}, stepAddOpen:{}, proposal:{}, loading:{}, projectOpen:false, projEdit:{}, projLoading:{}, adviseLoading:{}, currRefs:{}, projCardOpen:{}, goalSecOpen:{}, aswClosed:loadAsw(), aswAll:false, aswOpen:{}, lessonOpen:{}, stepOpen:{}, dec:loadDecDraft(), decRows:{}, decAll:false, armed:null, ses:loadSes(), goalMode:"have", shapeLevel:"new", shapeTopic:"", shapeLoading:false, shapeProposal:null, hoLoading:{}, ideaOpen:{}, view:loadView(), goalId:loadGoalId(), nameOpen:{}, branchOpen:{}, cvGoal:loadCvGoal(), cvMode:loadCvMode(), art:loadArt(), date:dayKey(Date.now())};
+  var ui={looseOpen:false, fireOpen:{}, costOpen:{}, spendMonth:{}, tgtOpen:{}, spFire:{}, rcpt:null, fileOpen:{}, docOpen:{}, refShow:{}, addOpen:false, goalOpen:false, roadId:loadRoad(), actionOpen:{}, noteOpen:{}, cueOpen:{}, idOpen:{}, repOpen:{}, stepAddOpen:{}, proposal:{}, loading:{}, projectOpen:false, projEdit:{}, projLoading:{}, adviseLoading:{}, currRefs:{}, projCardOpen:{}, goalSecOpen:{}, aswClosed:loadAsw(), aswAll:false, aswOpen:{}, lessonOpen:{}, stepOpen:{}, dec:loadDecDraft(), decRows:{}, decAll:false, armed:null, ses:loadSes(), goalMode:"have", shapeLevel:"new", shapeTopic:"", shapeLoading:false, shapeProposal:null, hoLoading:{}, ideaOpen:{}, view:loadView(), goalId:loadGoalId(), nameOpen:{}, branchOpen:{}, cvGoal:loadCvGoal(), cvMode:loadCvMode(), art:loadArt(), date:dayKey(Date.now())};
   var isTouch=("ontouchstart" in window)||(navigator.maxTouchPoints>0);
   var sampleNS; // undefined=unknown, null=unavailable, function=ready
   var shotLim;  // undefined=unknown, null=this view can't send Claude an image, object=the image limits
@@ -2240,7 +2339,21 @@ button.step-name:hover .step-nm{color:var(--accent)}
     if(!("activeId" in s)) s.activeId=null;
     if(!Array.isArray(s.goals)) s.goals=[];
     if(!Array.isArray(s.projects)) s.projects=[];
+    mergeBusiness(s);
     return s;
+  }
+  function mergeBusiness(s){   // three business goals became one: the plan's steps and tasks move to Business, the other two go
+    var biz=s.goals.filter(function(g){return g.id==="goal_biz";})[0];if(!biz)return;
+    ["goal_ai","goal_build"].forEach(function(old){
+      var g=s.goals.filter(function(x){return x.id===old;})[0];if(!g)return;
+      if(g.steps&&g.steps.length)biz.steps=(biz.steps||[]).concat(g.steps.filter(function(st){return !(biz.steps||[]).some(function(b){return b.id===st.id;});}));
+      s.tasks.forEach(function(t){if(t.goalId===old)t.goalId="goal_biz";});
+      s.goals.forEach(function(x){if(x.parentId===old)x.parentId="goal_biz";});
+      s.projects.forEach(function(p){if(p.goalId===old)p.goalId="goal_biz";});
+      if(s.activeGoal===old)s.activeGoal="goal_biz";
+      s.goals=s.goals.filter(function(x){return x.id!==old;});
+      if(s.dayRound&&s.dayRound.things){s.dayRound.things=s.dayRound.things.filter(function(x){return x!==old;});if(s.dayRound.labels)delete s.dayRound.labels[old];}
+    });
   }
   function saveLocal(){try{localStorage.setItem(LS_KEY,JSON.stringify(state));}catch(e){}}
   function initSync(){
@@ -2408,6 +2521,8 @@ button.step-name:hover .step-nm{color:var(--accent)}
     else if(a==="add-planned"){var est=parseInt(val("p-est"),10);addPlanned(val("p-name"),val("p-cat"),isNaN(est)?0:est);}
     else if(a==="add-later")addLater(val("l-name"));
     else if(a==="add-goal")addGoal(val("g-name"),val("g-deadline"),val("g-identity"));
+    else if(a==="road-log-add"){var lg=f.getAttribute("data-log"),gid=f.getAttribute("data-id"),lx=(val("rl-x-"+lg)||"").trim(),lv=val("rl-v-"+lg),D=ROAD_LOGS[lg];
+      if(lx&&D)commit(function(){var g=findGoal(gid);if(!g)return;g.logs=g.logs||{};var e={id:uid(),d:dayKey(Date.now()),x:lx};var n=parseFloat(String(lv).replace(",",".").replace("−","-"));if(D.num&&!isNaN(n))e.v=n;if(D.st)e.st=D.st[0];(g.logs[lg]=g.logs[lg]||[]).push(e);});}
     else if(a==="shape-topic")shapeTopic(val("shape-topic"),ui.shapeLevel);
     else if(a==="add-action"){var sid=f.getAttribute("data-id"),agid=f.getAttribute("data-gid");addAction(agid,sid,val("act-"+sid),val("act-cue-"+sid));}
     else if(a==="add-step"){var sgid=f.getAttribute("data-id");addStep(sgid,val("step-"+sgid));}
@@ -2543,6 +2658,10 @@ button.step-name:hover .step-nm{color:var(--accent)}
     else if(a==="tt-step"){openGoalPage(b.getAttribute("data-gid"));ui.stepOpen[id]=true;render();var se=document.querySelector('[data-action="toggle-step-open"][data-id="'+id+'"]');if(se&&se.scrollIntoView)se.scrollIntoView({block:"start"});else window.scrollTo(0,0);}
     else if(a==="rd-list"){var rs=b.getAttribute("data-s");if(rs&&SHELVES[rs]&&rs!==ui.art.s){ui.art.s=rs;ui.art.f="all";}setArt(null);if(ui.view!=="reading"){ui.view="reading";try{localStorage.setItem(VIEW_KEY,"reading");}catch(e){}}render();window.scrollTo(0,0);}
     else if(a==="rd-open"){setArt(id);render();window.scrollTo(0,0);}
+    else if(a==="road-open"){ui.roadId=id;try{localStorage.setItem("wmtw_road",id);}catch(e){}ui.view="road";try{localStorage.setItem(VIEW_KEY,"road");}catch(e){}render();window.scrollTo(0,0);}
+    else if(a==="road-tick"){var rk=b.getAttribute("data-k");commit(function(){var g=findGoal(id);if(!g)return;g.road=g.road||{};if(g.road[rk])delete g.road[rk];else g.road[rk]=dayKey(Date.now());});}
+    else if(a==="road-log-del"){var rl=b.getAttribute("data-log"),re=b.getAttribute("data-e");commit(function(){var g=findGoal(id);if(g&&g.logs&&g.logs[rl])g.logs[rl]=g.logs[rl].filter(function(e){return e.id!==re;});});}
+    else if(a==="road-log-st"){var sl=b.getAttribute("data-log"),se=b.getAttribute("data-e"),SS=(ROAD_LOGS[sl]||{}).st||[];commit(function(){var g=findGoal(id),e=g&&g.logs&&(g.logs[sl]||[]).filter(function(x){return x.id===se;})[0];if(e)e.st=SS[(SS.indexOf(e.st||SS[0])+1)%SS.length];});}
     else if(a==="tb-art"){var ta=artById(id);if(ta){ui.art.s=ta.shelf||"ai";ui.art.f="all";setArt(id);ui.view="reading";try{localStorage.setItem(VIEW_KEY,"reading");}catch(e){}render();window.scrollTo(0,0);}}
     else if(a==="rd-filter"){ui.art.f=b.getAttribute("data-f")||"all";saveArt();render();}
     else if(a==="rd-done"){var nxA=artNext(id);setArt(nxA?nxA.id:null);commit(function(){state.artRead=state.artRead||{};state.artRead[id]=Date.now();});window.scrollTo(0,0);}
@@ -2654,7 +2773,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
     var tabs=[["now","Now",clockSvg()],["lessons","Lessons",lessonsIcon()],["goals","Goals",goalIcon()],["projects","Projects",projIcon()],["review","Review",reviewIcon()]];
     return '<div class="rail-brand" aria-hidden="true">'+clockSvg()+'<span>Where My Time Went</span></div>'+   // shown with the side rail on wide screens
       '<nav class="tabbar" role="tablist" aria-label="Sections">'+tabs.map(function(t){
-      var on=ui.view===t[0]||(t[0]==="goals"&&(ui.view==="curriculum"||ui.view==="reading"||ui.view==="goal"||ui.view==="tree"||ui.view==="toolbox"));
+      var on=ui.view===t[0]||(t[0]==="goals"&&(ui.view==="curriculum"||ui.view==="reading"||ui.view==="goal"||ui.view==="tree"||ui.view==="toolbox"||ui.view==="road"));
       var live=t[0]!=="lessons"?"":(state.activeId?'<span class="tab-live" aria-hidden="true"></span>':(pausedTask()?'<span class="tab-live is-paused" aria-hidden="true"></span>':""));
       return '<button class="tab'+(on?' active':'')+'" role="tab" aria-selected="'+(on?'true':'false')+'" data-action="set-view" data-view="'+t[0]+'" type="button">'+live+t[2]+'<span class="tab-lbl">'+t[1]+'</span></button>';
     }).join("")+'</nav>';
@@ -2734,12 +2853,12 @@ button.step-name:hover .step-nm{color:var(--accent)}
         head:(f.have||0)<=0?"Nothing is invested yet":(fl.v?fmtDur(fl.v)+" on your FIRE plan this week":"No time on your FIRE plan this week"),
         sub:(oa?"Next: "+oa.name.charAt(0).toLowerCase()+oa.name.slice(1)+". ":"")+"Babylon’s first cure: keep a tenth of every pay, before anything else.",btn:["Open the FIRE plan","goal-open","goal_fire"]}));
     }
-    var bg=findGoal("goal_ai")||findGoal("goal_biz");
+    var bg=findGoal("goal_biz");
     if(bg){
-      var st=bg.steps||[],sd=st.filter(function(x){return x.done;}).length,cur=st.filter(function(x){return !x.done;})[0],ba=cur&&goalOpenAction(bg.id,cur.id),bl=timeLever(areaIds(["goal_ai","goal_biz"]));
-      A.push(Object.assign(bl,{id:"biz",name:"Business: "+(bg.id==="goal_ai"?"AI service":bg.name),resLabel:"Your plan",res:st.length?"step "+Math.min(sd+1,st.length)+" of "+st.length:"no steps yet",pct:st.length?sd/st.length*100:0,
+      var st=bg.steps||[],sd=st.filter(function(x){return x.done;}).length,cur=st.filter(function(x){return !x.done;})[0],ba=cur&&goalOpenAction(bg.id,cur.id),bl=timeLever(areaIds(["goal_biz"]));
+      A.push(Object.assign(bl,{id:"biz",name:"Business",resLabel:"Your plan",res:st.length?"step "+Math.min(sd+1,st.length)+" of "+st.length:"no steps yet",pct:st.length?sd/st.length*100:0,
         next:ba?ba.name+(cur?" ("+cur.name.replace(/:.*$/,"")+")":""):(cur?cur.name+".":"add the next step to the plan."),
-        started:sd>0||goalStats(areaIds(["goal_ai","goal_biz"])).total>0,
+        started:sd>0||goalStats(areaIds(["goal_biz"])).total>0,
         head:bl.v?fmtDur(bl.v)+" on the business this week":"No time on the business this week",
         sub:ba||cur?"Next in your plan: "+(ba?ba.name:cur.name)+".":"Add the next step to your plan.",btn:["Open the plan","goal-open",bg.id],
         links:'<button class="ar-link" data-action="set-view" data-view="toolbox" type="button">Tools &amp; research →</button>'}));
@@ -2796,6 +2915,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
     else if(ui.view==="curriculum")html+='<div class="view">'+renderCurriculumView()+'</div>';
     else if(ui.view==="reading")html+='<div class="view">'+renderReadingView()+'</div>';
     else if(ui.view==="toolbox")html+='<div class="view">'+renderToolbox()+'</div>';
+    else if(ui.view==="road")   html+='<div class="view">'+renderRoad()+'</div>';
     else if(ui.view==="tree")   html+='<div class="view">'+renderTreeView()+'</div>';
     else if(ui.view==="projects")html+='<div class="view">'+renderProjects()+'</div>';
     else if(ui.view==="review")  html+='<div class="view">'+renderReview()+renderPlanned()+'</div>';
@@ -2907,7 +3027,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
       ["Firecrawl","Turns websites into clean text for AI, for example every garage site in one region, to compare them.","Free to try; from about $16 a month","https://www.firecrawl.dev"]]}
   ];
   function renderToolbox(){
-    var bg=findGoal("goal_ai")||findGoal("goal_biz"),back=bg?backTo(bg):'<button class="cv-back" data-action="set-view" data-view="now" type="button">'+backSvg()+'Now</button>';
+    var bg=findGoal("goal_biz"),back=bg?backTo(bg):'<button class="cv-back" data-action="set-view" data-view="now" type="button">'+backSvg()+'Now</button>';
     var tools=TOOLBOX.map(function(G){return '<div class="tb-g"><h3 class="tb-gh">'+esc(G.g)+'</h3>'+G.items.map(function(t){
         return '<a class="tb-t" href="'+esc(t[3])+'" target="_blank" rel="noopener"><span class="tb-n">'+esc(t[0])+' <span aria-hidden="true">↗</span></span><span class="tb-w">'+esc(t[1])+'</span><span class="tb-c">'+esc(t[2])+'</span></a>';}).join("")+'</div>';}).join("");
     var arts=["ai-13","ai-14"].map(artById).filter(Boolean).map(function(a){var r=artRead(a);
@@ -2920,7 +3040,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
   }
   /* the Business card on Lessons: no course any more, so it shows the next action in your plan */
   function bizNext(){
-    var bg=findGoal("goal_ai");if(!bg||!(bg.steps||[]).length)return null;
+    var bg=findGoal("goal_biz");if(!bg||!(bg.steps||[]).length)return null;
     var st=bg.steps,i=0;while(i<st.length&&st[i].done)i++;if(i>=st.length)return null;
     return {g:bg,step:st[i],act:goalOpenAction(bg.id,st[i].id),k:i+1,of:st.length};
   }
@@ -4427,6 +4547,101 @@ button.step-name:hover .step-nm{color:var(--accent)}
       looseBlock()+
     '</div>';
   }
+  /* the roads: each area's milestones beyond its course. A stage is reached by a course (all its lessons done), a step of the
+     plan (Business: the tiers of its tree), a count in a log (roles, applications, watchlist, holdings, demo trades), a sum
+     worked out from a log (go / no-go: 50 demo trades with a positive average result), or your own tick. */
+  function eurShort(x){return x>=1e6?"€"+(Math.round(x/1e5)/10)+"M":"€"+Math.round(x/1000)+"k";}
+  function roadLog(g,k){return (g.logs&&g.logs[k])||[];}
+  function courseLessons(ids){var L=[],dn=0,next=null;ids.forEach(function(id){var x=findGoal(id),c=x&&currFor(x);if(!c)return;var d=currDone(x);
+    c.lessons.forEach(function(l){L.push(l);if(d[l.id])dn++;});var cl=currentLesson(x);if(!next&&cl&&cl.lesson&&!d[cl.lesson.id])next={g:x,l:cl.lesson};});return {n:L.length,d:dn,next:next};}
+  function avgR(g){var T=roadLog(g,"trades").slice(-50).filter(function(e){return typeof e.v==="number";});if(!T.length)return null;return T.reduce(function(a,e){return a+e.v;},0)/T.length;}
+  function roadStages(g){   // the road, with each stage's state: done, the one you're on, or later
+    var R=ROADS[g&&g.id];if(!R)return null;var tk=g.road||{},out;
+    if(R.tree){var T=TREES[g.id];if(!T)return null;var st=g.steps||[];
+      out=T.tiers.map(function(t){var sp=t.step&&st.filter(function(x){return x.id===t.step;})[0];return {k:t.n,l:t.name,t:t.gate||"",when:t.when,earns:t.earns,cost:t.eur,step:sp,done:!!(sp&&sp.done)||!!tk[t.n]};});}
+    else if(R.books){out=bookShelf(g).map(function(b,i){return {k:"b"+i,l:b.name,s:BOOK_SHORT[b.name]||b.name,t:b.all+" chapter sittings.",done:b.all>0&&b.d===b.all,prog:[b.d,b.all],book:b.name};});}
+    else if(R.fire){var f=g.fire,tg=f?fireTarget(f):0,M=[1000,10000,100000];if(tg){M=M.filter(function(x){return x<tg/2;});M.push(Math.round(tg/2),tg);}
+      out=[{k:"transfer",l:"Transfer on",s:"Transfer",t:"An automatic monthly transfer: a tenth of every pay, before anything else.",by:"tick"}].concat(M.map(function(x,i){
+        return {k:"e"+x,l:eurShort(x)+" invested",s:eurShort(x),t:(i===M.length-1?"Your FIRE number. ":i===M.length-2&&tg?"Half way to your number. ":"")+"Tick it when you get there.",by:"tick"};}));
+      out.forEach(function(x){x.done=!!tk[x.k];});}
+    else out=R.stages.map(function(x){var y=Object.assign({},x);
+      if(x.by==="course"){var c=courseLessons(x.goals);y.prog=[c.d,c.n];y.next=c.next;y.done=c.n>0&&c.d===c.n;}
+      else if(x.by==="log"){var L=roadLog(g,x.log).filter(function(e){return !x.st||x.st.indexOf(e.st)>=0;});y.prog=[Math.min(L.length,x.n),x.n];y.done=L.length>=x.n;}
+      else if(x.by==="go"){var n=roadLog(g,"trades").length,a=avgR(g);y.avg=a;y.done=n>=50&&a!=null&&a>0;y.prog=[Math.min(n,50),50];}
+      else y.done=!!tk[x.k];
+      if(tk[x.k]&&x.by!=="tick")y.done=true;
+      return y;});
+    var cur=-1;for(var i=0;i<out.length;i++)if(!out[i].done){cur=i;break;}
+    out.forEach(function(x,i){x.state=x.done?"d":i===cur?"c":"l";});
+    return {stages:out,cur:cur};
+  }
+  function roadNow(g,r){   // the small print: what you're doing today on this road
+    var c=r.cur>=0?r.stages[r.cur]:null;
+    if(ROADS[g.id].tree){var b=bizNext();return b?(b.act?b.act.name:b.step.name)+' · plan step '+b.k+' of '+b.of:"";}
+    var cc=courseLessons(treeIds(g)).next;
+    if(c&&(c.by==="log"||c.by==="go")){var lg=ROAD_LOGS[c.log||"trades"];return (c.prog?c.prog[0]+' of '+c.prog[1]+' in your ':'your ')+lg.h.toLowerCase();}
+    if(cc)return cc.l.id+' · '+cc.l.concept;
+    return "";
+  }
+  function roadName(g){var r=state.dayRound&&state.dayRound.labels;return (r&&r[g.id])||g.name;}
+  function roadAreas(){var R=state.dayRound&&state.dayRound.things||[],out=[];
+    R.concat(Object.keys(ROADS)).forEach(function(id){var g=findGoal(id);if(g&&ROADS[id]&&out.indexOf(g)<0)out.push(g);});return out;}
+  function roadTrack(r){return '<div class="rm-track" aria-hidden="true"><span class="rm-line"></span>'+r.stages.map(function(x){
+      return '<span class="rm-ms is-'+x.state+'"><i></i><span>'+esc(x.s||x.l)+'</span></span>';}).join("")+'</div>';}
+  function roadCard(g,slot){
+    var r=roadStages(g);if(!r)return "";var c=r.cur>=0?r.stages[r.cur]:null,st=goalStats(treeIds(g)),now=roadNow(g,r);
+    var head=ROADS[g.id].books?bookShelf(g).filter(function(b){return b.d===b.all&&b.all;}).length+' of '+r.stages.length+' books':(c?'stage '+(r.cur+1)+' of '+r.stages.length:'all '+r.stages.length+' reached ✓');
+    var lc=function(t){return t?', '+esc(t.charAt(0).toLowerCase()+t.slice(1).replace(/\.$/,"")):"";},nx=r.cur>=0?r.stages[r.cur+1]:null;
+    var next=!c?'<b>Every stage reached.</b> Add the next one on the goal page.'
+      :ROADS[g.id].books?'<b>Next: finish '+esc(c.l)+'</b> <span class="rm-pg">'+c.prog[0]+' of '+c.prog[1]+' chapter sittings</span>'
+      :nx?'<b>Next: '+esc(nx.l)+'</b>'+lc(nx.t)+'.':'<b>Last stage: '+esc(c.l)+'</b>'+lc(c.t)+'.';
+    if(c&&c.prog&&!ROADS[g.id].books&&c.by!=="log"&&c.by!=="go")now=now+(now?' · ':'')+c.prog[0]+' of '+c.prog[1]+' lessons';
+    return '<button class="card rm" data-action="road-open" data-id="'+g.id+'" type="button">'+
+      '<span class="rm-h"><span class="rm-n">'+(slot?'<span class="sw" style="background:var(--s'+slot+')" aria-hidden="true"></span>':'')+esc(roadName(g))+'</span><span class="rm-st">'+head+'</span></span>'+
+      roadTrack(r)+'<span class="rm-next">'+next+'</span>'+
+      (now?'<span class="rm-now">Now: '+esc(now)+'</span>':'')+
+      '<span class="rm-meta'+(st.total&&st.weekSec<60&&goalPulse(treeIds(g),st).indexOf("quiet")>=0?' is-w':'')+'">'+(st.total?fmtDur(st.total)+' so far · '+goalPulse(treeIds(g),st):'not started')+'</span></button>';
+  }
+  function renderRoad(){
+    var g=findGoal(ui.roadId),r=g&&roadStages(g);
+    var back='<button class="cv-back" data-action="set-view" data-view="goals" type="button">'+backSvg()+'Goals</button>';
+    if(!r)return '<section class="sec cv">'+back+'<div class="card empty">No road for this goal yet.</div></section>';
+    var R=ROADS[g.id],tk=g.road||{};
+    var rows=r.stages.map(function(x,i){
+      var box="";
+      if(x.state==="c"){
+        if(R.tree){var b=bizNext();box=b?'<div class="rd-box"><b>Now:</b> '+esc(b.act?b.act.name:b.step.name)+' · plan step '+b.k+' of '+b.of+
+            (b.act?'<div class="rd-btns"><button class="btn btn-ghost btn-sm" data-action="done" data-id="'+b.act.id+'" type="button">✓ Done</button><button class="btn btn-ghost btn-sm" data-action="goal-open" data-id="'+g.id+'" type="button">Open the plan</button></div>':'')+'</div>':'';}
+        else if(x.by==="course"&&x.next)box='<div class="rd-box">'+progBar(x.prog)+'<b>Now:</b> '+esc(x.next.l.id+' · '+x.next.l.concept)+' · '+x.prog[0]+' of '+x.prog[1]+' lessons done'+
+            '<div class="rd-btns"><button class="btn btn-primary btn-sm" data-action="cur-start" data-id="'+x.next.g.id+'" data-lid="'+x.next.l.id+'" type="button">Start the lesson</button></div></div>';
+        else if(x.book)box='<div class="rd-box">'+progBar(x.prog)+x.prog[0]+' of '+x.prog[1]+' chapter sittings done</div>';
+        else if(x.by==="log")box='<div class="rd-box">'+progBar(x.prog)+x.prog[0]+' of '+x.prog[1]+' · from your '+esc(ROAD_LOGS[x.log].h.toLowerCase())+', below</div>';
+        else if(x.by==="go")box='<div class="rd-box">'+progBar(x.prog)+x.prog[0]+' of 50 trades'+(x.avg!=null?' · average '+(Math.round(x.avg*100)/100)+' R':'')+'</div>';
+      }
+      var tick=(x.by==="tick"||R.fire||(R.tree&&!x.step))?'<button class="rd-tick" data-action="road-tick" data-id="'+g.id+'" data-k="'+esc(x.k)+'" type="button">'+(tk[x.k]?'Reached '+esc(tk[x.k])+' · undo':'Mark reached')+'</button>':'';
+      return '<div class="rd-tier is-'+x.state+'"><div class="rd-rail"><i></i>'+(i<r.stages.length-1?'<b></b>':'')+'</div><div class="rd-tb">'+
+        '<div class="rd-tt">'+esc((R.tree?x.k+' · ':'')+x.l)+(x.when?'<span>'+esc(x.when)+'</span>':'')+'</div>'+
+        (x.state==="c"?'<span class="rd-here">You are here</span>':x.state==="d"?'<span class="rd-done">Reached ✓</span>':'')+
+        (x.t?'<div class="rd-row"><b>Gets you past it:</b> '+esc(x.t)+'</div>':'')+
+        (x.earns?'<div class="rd-row"><b>Earns:</b> '+esc(x.earns)+(x.cost?' · <b>costs:</b> '+esc(x.cost):'')+'</div>':'')+box+tick+'</div></div>';}).join("");
+    var logs=(R.logs||[]).map(function(k){return roadLogBox(g,k);}).join("");
+    return '<section class="sec cv rdm">'+back+
+      '<div class="rdm-h"><h2 class="cv-title">'+esc(roadName(g))+' · the road</h2><span class="rm-st">'+(r.cur>=0?'stage '+(r.cur+1)+' of '+r.stages.length:'all reached ✓')+'</span></div>'+
+      '<div class="card rd-road">'+rows+'</div>'+logs+
+      '<button class="rd-goal" data-action="goal-open" data-id="'+g.id+'" type="button">The goal page: steps, notes and time →</button></section>';
+  }
+  function progBar(p){if(!p||!p[1])return "";var n=Math.min(p[1],40),k=Math.round(p[0]/p[1]*n),h="";for(var i=0;i<n;i++)h+='<i'+(i<k?' class="d"':'')+'></i>';return '<span class="rd-prog" aria-hidden="true">'+h+'</span>';}
+  function roadLogBox(g,k){
+    var D=ROAD_LOGS[k],L=roadLog(g,k),sum=k==="hold"?L.reduce(function(a,e){return a+(typeof e.v==="number"?e.v:0);},0):null,avg=k==="trades"?avgR(g):null;
+    var rows=L.slice().reverse().map(function(e){
+      return '<li class="rl-e"><span class="rl-x">'+esc(e.x)+'</span>'+(typeof e.v==="number"?'<span class="rl-v">'+esc(String(e.v))+(D.unit?' '+D.unit:'')+'</span>':'')+
+        (D.st?'<button class="rl-st is-'+esc(e.st||"sent")+'" data-action="road-log-st" data-id="'+g.id+'" data-log="'+k+'" data-e="'+esc(e.id)+'" type="button">'+esc(e.st||"sent")+'</button>':'')+
+        '<span class="rl-d">'+esc(e.d||"")+'</span><button class="rl-del" data-action="road-log-del" data-id="'+g.id+'" data-log="'+k+'" data-e="'+esc(e.id)+'" type="button" aria-label="Remove">×</button></li>';}).join("");
+    return '<div class="card rl"><div class="rl-h"><b>'+esc(D.h)+'</b><span>'+L.length+(k==="hold"?' · adds up to '+Math.round(sum*10)/10+'%':'')+(avg!=null?' · average '+(Math.round(avg*100)/100)+' R':'')+'</span></div>'+
+      '<form class="rl-f" data-action="road-log-add" data-id="'+g.id+'" data-log="'+k+'" autocomplete="off"><input id="rl-x-'+k+'" class="field" placeholder="'+esc(D.ph)+'" aria-label="'+esc(D.ph)+'">'+
+      (D.num?'<input id="rl-v-'+k+'" class="field field-est" inputmode="decimal" placeholder="'+esc(D.num)+'" aria-label="'+esc(D.num)+'">':'')+
+      '<button class="btn btn-primary btn-sm" type="submit">Add</button></form>'+(rows?'<ul class="rl-l">'+rows+'</ul>':'<div class="rl-none">Nothing yet.</div>')+'</div>';
+  }
   function renderGoals(){
     var goals=topGoals();
     var addForm="";
@@ -4441,9 +4656,12 @@ button.step-name:hover .step-nm{color:var(--accent)}
         addForm=standardGoalForm();
       }
     }
-    var mains=goals.filter(function(g){return goalKids(g.id).length;}),solos=goals.filter(function(g){return !goalKids(g.id).length;});   // main goals first, standalone goals in one card after them
-    var body=goals.length?('<div class="goal-list goal-tree">'+goalsSummary(goals)+'<div class="ov">'+mains.map(mainGoalCard).join("")+
-        (solos.length?otherGoalsCard(solos,mains.length>0):'')+'</div></div>')
+    var mains=goals.filter(function(g){return goalKids(g.id).length;}),areas=roadAreas(),shown={};areas.forEach(function(g){shown[g.id]=1;});
+    var solos=goals.filter(function(g){return !goalKids(g.id).length&&!shown[g.id];});   // standalone goals without a road, in one card after the roads
+    var body=goals.length?('<div class="goal-list goal-tree"><div class="ov">'+mains.map(function(m){
+          return '<div class="card mg rm-main"><button class="mg-head" data-action="goal-open" data-id="'+m.id+'" type="button"><span class="mg-eye">Main goal</span><span class="mg-row"><span class="mg-name">'+esc(m.name)+'</span></span></button>'+fireLine(fireHolder(m))+'</div>';}).join("")+
+        areas.map(function(g,i){return roadCard(g,i<8?i+1:0);}).join("")+
+        (solos.length?otherGoalsCard(solos,true):'')+goalsSummary(goals)+'</div></div>')
       :(ui.goalOpen?"":'<div class="card empty">No goals yet. Add one, break it into small daily actions, and your tracked time will show whether you’re actually on track.</div>');
     return '<section class="sec">'+
       '<div class="sec-head"><h2>Goals</h2><button class="btn btn-ghost btn-sm" data-action="toggle-goal" type="button">'+(ui.goalOpen?"Close":"+ New")+'</button></div>'+

@@ -8,7 +8,7 @@ const T = new Date(2026, 10, 27, 19, 30).getTime();   // Friday 27 November
 // the plan's first open action, read from the page's own data (it's yours, so it never goes into this file)
 import fs from "fs";
 const ST = JSON.parse(/<script id="app-state"[^>]*>([\s\S]*?)<\/script>/.exec(fs.readFileSync(new URL("./page.html", import.meta.url), "utf8"))[1]);
-const AI1 = ST.tasks.find(t => t.goalId === "goal_ai" && t.stepId === "ai_disc" && !t.done && t.name).name;
+const AI1 = ST.tasks.find(t => (t.goalId === "goal_ai" || t.goalId === "goal_biz") && t.stepId === "ai_disc" && !t.done && t.name).name;
 const txt = (p, s) => p.$eval(s, e => e.innerText.replace(/\s+/g, " ").trim()).catch(() => "");
 const card = (p, name) => p.$$eval(".ar-card", (es, n) => { const e = es.find(x => x.querySelector(".ar-name").innerText.trim() === n); return e ? e.innerText.replace(/\s+/g, " ").trim() : ""; }, name);
 const start = async (page, gid, lid) => { await page.evaluate(({ gid, lid }) => { const b = document.createElement("button"); b.setAttribute("data-action", "cur-start"); b.setAttribute("data-id", gid); b.setAttribute("data-lid", lid); document.getElementById("root").appendChild(b); b.click(); }, { gid, lid }); await page.clock.runFor(80); };
@@ -16,7 +16,7 @@ const toNow = async page => { await page.click('.tabbar [data-view="lessons"]');
 for (const w of [402, 1280]) {
   const { page, errors, ctx } = await openPage(browser, { width: w, time: T, view: "now", dsf: w === 1280 ? 2 : 1 });
   const names = await page.$$eval(".ar-card .ar-name", es => es.map(e => e.innerText.trim()));
-  check(`${w} four open areas`, names.join("|") === "FIRE plan|Business: AI service|Reading|Trading", names.join(" | "));
+  check(`${w} four open areas`, names.join("|") === "FIRE plan|Business|Reading|Trading", names.join(" | "));
   const tabs = await page.$$eval(".tabbar .tab-lbl", es => es.map(e => e.innerText.trim()));
   check(`${w} tabs: Now, Lessons, Goals, Projects, Review`, tabs.join("|") === "Now|Lessons|Goals|Projects|Review", tabs.join(" | "));
   check(`${w} no weekly check-in to fill in`, !(await page.$(".ck")) && !(await page.$("#ck-inv")));
@@ -24,7 +24,7 @@ for (const w of [402, 1280]) {
   check(`${w} improve this week: FIRE, nothing invested`, /Improve this week · FIRE plan/i.test(imp) && /Nothing is invested yet/.test(imp) && /set up an automatic monthly transfer/.test(imp) && /Open the FIRE plan/.test(imp), imp);
   const fire = await card(page, "FIRE plan");
   check(`${w} FIRE: result, time this week against the day plan, next step with this month's spending`, /Invested, of your €1\.5M number €0/.test(fire) && /Time on it this week 0m of 1h 10m/.test(fire) && /from your clocks/.test(fire) && /Set up an automatic monthly transfer\. €172 of this month’s spending is logged/.test(fire) && /not started/.test(fire), fire);
-  const biz = await card(page, "Business: AI service");
+  const biz = await card(page, "Business");
   check(`${w} business: the plan's step, time this week, the first open action`, /Your plan step 1 of 4/.test(biz) && /Time on it this week 0m of 1h 10m/.test(biz) && biz.includes("Next step: " + AI1 + " (Discover)") && /behind/.test(biz), biz);
   const bizBars = await page.$$eval(".ar-card:nth-child(2) .ar-wb i", es => es.map(e => e.style.height));
   check(`${w} business bars: the 5 minutes in the week of 16 November show`, bizBars[2] !== "0%" && bizBars[3] === "0%", bizBars.join(","));
@@ -43,7 +43,7 @@ for (const w of [402, 1280]) {
   check(`${w} time on FIRE counts, a running clock included`, /Time on it this week 3\dm of 1h 10m/.test(fire2) && /behind/.test(fire2), fire2);
   check(`${w} the lessons line says a clock is running`, /A clock is running/.test(await txt(page, ".ar-les")), await txt(page, ".ar-les"));
   const imp2 = await txt(page, ".ar-imp");
-  check(`${w} with FIRE moving, the business is now the one to improve`, /Improve this week · Business: AI service/i.test(imp2) && /No time on the business this week/.test(imp2) && imp2.includes(AI1), imp2);
+  check(`${w} with FIRE moving, the business is now the one to improve`, /Improve this week · Business\b/i.test(imp2) && /No time on the business this week/.test(imp2) && imp2.includes(AI1), imp2);
   const fireBar = await page.$$eval(".ar-card:first-child .ar-wb i", es => es.map(e => e.style.height));
   check(`${w} this week's FIRE bar shows it`, fireBar[3] !== "0%", fireBar.join(","));
   // the lesson cards are one tap away
