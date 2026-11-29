@@ -61,12 +61,12 @@ for (const w of [402, 900]) {
   check(`${w} the 88-minute lesson is at part 2`, /Part 2 of 2: do it/.test(await txt(page, ".ses-brief")), (await txt(page, ".ses-brief")).slice(0, 200));
   // going on to part 2 the same day
   await page.click('[data-action="stop"]').catch(() => {}); await page.clock.runFor(40);
-  await start(page, "goal_biz", "B01");
+  await start(page, "goal_career", "C01");
   await page.click('.dec-nav [data-i="1"]'); await page.clock.runFor(40);
   await page.click('[data-action="ses-go2"]'); await page.clock.runFor(60);
   const s2 = await txt(page, ".ses");
   check(`${w} go on to part 2: write step, clock still running`, !!(await page.$("#ses-answer")) && /Part 2 of 2/.test(s2) && !!(await page.$(".now-active")), s2.slice(0, 200));
-  check(`${w} going on counts the day`, /✓/.test(await tile(page, "Business")), await tile(page, "Business"));
+  check(`${w} going on counts the day`, /✓/.test(await tile(page, "Career")), await tile(page, "Career"));
   await page.click('.dec-nav [data-i="3"]'); await page.clock.runFor(40);
   await page.click('.curr-btns [data-action="ses-stop"]'); await page.clock.runFor(3000);
   check(`${w} not yet: stops the clock, counted`, !(await page.$(".now-active")) && /Counted for today ✓/.test(await txt(page, "#toast")), await txt(page, "#toast"));
@@ -75,7 +75,7 @@ for (const w of [402, 900]) {
 
   // a weekend: the slot is longer, so the whole lesson fits one sitting with all four steps
   ({ page, errors, ctx } = await openPage(browser, { width: w, time: SAT }));
-  await start(page, "goal_biz", "B01");
+  await start(page, "goal_career", "C01");
   const wk = await txt(page, ".ses-pills");
   check(`${w} weekend: one sitting, four steps`, /1 Guess/.test(wk) && /4 Check/.test(wk) && !/Part \d of 2/.test(await txt(page, ".ses-brief")), wk);
   check(`${w} no errors (weekend)`, errors.length === 0, errors.join(" | "));
