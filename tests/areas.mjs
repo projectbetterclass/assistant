@@ -33,7 +33,7 @@ for (const w of [402, 1280]) {
   const shelf = await page.$$eval(".ar-book", es => es.map(e => e.querySelector(".ar-bn").innerText + " " + e.querySelector(".ar-bc").innerText + (e.classList.contains("is-cur") ? " *" : "")));
   check(`${w} the shelf: eight books in reading order, Atomic Habits marked as current`, shelf.length === 8 && shelf[0] === "Atomic Habits 0/7 *" && shelf[1] === "Eat That Frog! 0/8" && shelf[7] === "$100M Money Models 0/7", shelf.join(" | "));
   const tr = await card(page, "Trading");
-  check(`${w} trading: demo account and the first rule`, /Demo account not opened yet/.test(tr) && /Time on it this week 0m of 1h 10m/.test(tr) && /Next step: Rules before real money\./.test(tr) && /not started/.test(tr), tr);
+  check(`${w} trading: demo account and the first rule`, /Demo account not opened yet/.test(tr) && /Time on it this week (\d+h )?\d+m of 1h 10m/.test(tr) && /Next step: Rules before real money\./.test(tr) && /not started|behind/.test(tr), tr);   // your own trading minutes count, whatever they are
   check(`${w} the lessons line`, /Today’s lessons: 0 of 7 done/.test(await txt(page, ".ar-les")), await txt(page, ".ar-les"));
   check(`${w} no sideways scroll`, await noHScroll(page));
   if (w === 1280) await page.screenshot({ path: new URL("./areas-1280.png", import.meta.url).pathname, fullPage: true });

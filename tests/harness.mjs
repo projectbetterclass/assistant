@@ -21,7 +21,13 @@ export async function launch() { return chromium.launch(); }
 
 export async function openPage(browser, opts = {}) {
   const file = opts.file || DIR + "page.html";
-  const html = fs.readFileSync(file, "utf8");
+  let html = fs.readFileSync(file, "utf8");
+  // your data, as it is, but with no clock running: the tests set their own time, and a clock you left running in the app
+  // would put every card in its "running" state (pass running: true to keep it)
+  if (!opts.running) html = html.replace(/(<script id="app-state"[^>]*>)([\s\S]*?)(<\/script>)/, (m, a, j, c) => {
+    try { const st = JSON.parse(j); if (!st.activeId && !st.paused) return m; const run = st.activeId; st.activeId = null; delete st.paused;
+      (st.tasks || []).forEach(t => { if (t.id === run) (t.sessions || []).forEach(se => { if (se.end == null) se.end = se.start; }); });   // its open session closes where it began
+      return a + JSON.stringify(st) + c; } catch (e) { return m; } });
   const ctx = await browser.newContext({ viewport: { width: opts.width || 402, height: opts.height || 900 }, deviceScaleFactor: opts.dsf || 1, colorScheme: opts.dark ? "dark" : "light", hasTouch: !!opts.touch });
   const page = await ctx.newPage();
   const errors = [];

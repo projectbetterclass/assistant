@@ -2813,7 +2813,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
   function firstOpenStep(ids){for(var i=0;i<ids.length;i++){var g=findGoal(ids[i]),s=g&&(g.steps||[]).filter(function(x){return !x.done;})[0];if(s)return s;}return null;}
   function actsYes(g,from,to){return ((g&&g.curr&&g.curr.actLog)||[]).filter(function(x){return x.did&&x.at>=from&&x.at<to;}).length;}
   function areaSec(ids,from,to){   // seconds on these goals between two moments, a running clock included
-    var now=Date.now(),s=0;state.tasks.forEach(function(t){if(ids.indexOf(t.goalId)<0)return;(t.sessions||[]).forEach(function(se){if(se.start>=from&&se.start<to)s+=((se.end==null?now:se.end)-se.start)/1000;});});return s;
+    var now=Date.now(),s=0;state.tasks.forEach(function(t){if(ids.indexOf(t.goalId)<0)return;(t.sessions||[]).forEach(function(se){if(se.start>=from&&se.start<to)s+=Math.max(0,(se.end==null?now:se.end)-se.start)/1000;});});return s;
   }
   function areaIds(list){var out=[];list.forEach(function(id){var g=findGoal(id);if(g)treeIds(g).forEach(function(x){if(out.indexOf(x)<0)out.push(x);});});return out;}
   function booksFinished(){
