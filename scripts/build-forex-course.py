@@ -14,8 +14,8 @@ RISK = yt("X9ibF2v1RKA", "Invest with Henry", "Options vs. Stocks: Which is Safe
 ADVICE = yt("hiEv_Ra3thg", "Invest with Henry", "12 Years Of Brutal Options Trading Advice In One Course", "the habits that keep a trader in the game")
 
 L = [
- dict(id="X01", rung="Rules", stage_name="Trading money", concept="Money you can lose, kept apart from your FIRE money",
-  task="Decide your trading money: a single euro amount, in a separate account, that you could lose without changing anything else in your life. Write why that amount, and what would have to happen before you ever add to it. Judge: what share of your yearly FIRE investing is it, and does that feel right?",
+ dict(id="X01", rung="Rules", stage_name="Trading money", concept="Your trading money: an amount you can afford to lose",
+  task="Decide your trading money: a single euro amount, in a separate account, that you could lose without changing anything else in your life. Write why that amount, and what would have to happen before you ever add to it. Judge: if all of it were gone tomorrow, what would change in your life? If the answer is more than ‘nothing much’, the amount is too big.",
   co="a €2,000 account", rev="a €500 account", watch=[RISK], read=["ESMA product intervention measures for CFDs (2018), applied in the Netherlands by the AFM"]),
  dict(id="X02", rung="Rules", stage_name="Risk per trade", concept="1% a trade, a monthly loss limit, and the maths of losing",
   task="Write your two rules for a €2,000 account: the euros you may lose on one trade at 1%, and your monthly loss limit in euros. Then work out what ten losses in a row would leave at 1% and at 5% a trade. Judge: which rule are you most likely to break, and what will stop you?",
@@ -76,17 +76,17 @@ def breakeven(w, c=0.0): return (1 + c) / (w + 1)
 
 EXTRA = {}
 EXTRA["X01"] = dict(
-  teach="Trading is a different game from investing: short bets against professionals, and most retail traders lose. So trading money is its own pot, an amount you could lose completely without touching your rent, your emergency fund or your FIRE investing. Decide its size before you open a platform, not after a good week.",
-  walk=[{"h": "Why it gets its own pot", "p": ["Investing for FIRE means owning the world economy for decades and letting time do the work. Trading means betting on moves of days or hours, against banks and funds with better data and lower costs. When the EU limited what brokers may offer retail traders in 2018, ESMA found that 74–89% of retail accounts trading CFDs, the way most people trade forex, lost money. Since then every EU broker must print its own share on its website."]},
+  teach="Trading is a different game from investing: short bets against professionals, and most retail traders lose. So trading money is its own pot: an amount you could lose completely without touching anything else, from your rent to your savings. Decide its size before you open a platform, not after a good week.",
+  walk=[{"h": "Why it gets its own pot", "p": ["Trading means betting on moves of days or hours, against banks and funds with better data and lower costs. It is not investing, where you own companies for decades and let time do the work. When the EU limited what brokers may offer retail traders in 2018, ESMA found that 74–89% of retail accounts trading CFDs, the way most people trade forex, lost money. Since then every EU broker must print its own share on its website."]},
         {"h": "How to set it", "l": [["One number, decided once.", "An amount you could lose in full and change nothing else in your life."], ["A separate account.", "So a loss can’t leak into your savings, and a win can’t tempt you to top it up from them."], ["A rule for adding to it.", "Only after your demo results pass a test you’ve written down in advance, never after a single good week."]]},
-        {"h": "Where it goes wrong", "l": ["Sizing the pot after a winning streak.", "Topping it up to win back a loss: that is exactly the money it was meant to protect.", "Counting it as part of your FIRE plan. It is the cost of learning a skill."]},
-        {"h": "Worked: one way to size it", "p": ["Someone who invests €12,000 a year for FIRE might set trading money at €2,000: two months of investing, about 17% of a year. If it goes to zero, their FIRE date moves by about two months and nothing else changes. That is the test: what would losing all of it cost you, in time?"]},
-        {"h": "Your turn: a €2,000 account", "p": ["Pick your own amount, write why, and what has to happen before you ever add to it. Then put it against your yearly FIRE investing."]}],
+        {"h": "Where it goes wrong", "l": ["Sizing the pot after a winning streak.", "Topping it up to win back a loss: that is exactly the money it was meant to protect.", "Counting it as savings. It is the cost of learning a skill, like a course fee."]},
+        {"h": "Worked: one way to size it", "p": ["Someone who saves €1,000 a month might set trading money at €2,000: two months of saving. If it goes to zero, they lose two months of saving and nothing else changes: no bills missed, no plans moved. That is the test: what would losing all of it cost you?"]},
+        {"h": "Your turn: a €2,000 account", "p": ["Pick your own amount, write why, and what has to happen before you ever add to it. Then say what losing all of it would cost you, in months of saving."]}],
   need=[{"k": "Retail CFD accounts that lost money", "v": "74–89%", "n": "ESMA’s finding when it set the EU rules in 2018; every EU broker must now show its own share.", "s": ESMA_TXT},
         {"k": "This course’s example account", "v": "€2,000", "n": "Replace it with your own amount."}],
-  key=[{"t": "A good answer looks like", "l": ["One amount, e.g. €2,000, in a separate account, with the reason: ‘I could lose all of it and only my FIRE date moves, by about two months.’",
+  key=[{"t": "A good answer looks like", "l": ["One amount, e.g. €2,000, in a separate account, with the reason: ‘I could lose all of it and it would cost me two months of saving, nothing more.’",
         "A rule for adding to it: ‘only after fifty demo trades pass my written test, and never from my emergency fund or monthly investing.’",
-        "The share of a year’s FIRE investing: €2,000 of €12,000 is 17%. If that feels heavy, the pot is too big."]}],
+        "What losing it costs, in months of saving: €2,000 at €1,000 a month is two months. If that feels heavy, the pot is too big."]}],
   thread={"n": "X02 · the two risk rules for this pot; the Options course sizes its trades from the same money"},
   rtask="Same question for a €500 account: what does it buy you, and what doesn’t it?",
   rkey=[{"t": "Short answer", "l": ["At 1% a trade you risk €5: on EUR/USD that is about 2 micro lots with a 25-pip stop (X07).", "Enough to learn the routine and the rules; too small to sit through big swings without the size rounding to zero."]}])
@@ -102,7 +102,7 @@ EXTRA["X02"] = dict(
   key=[{"t": "Worked answer", "l": ["One trade at 1%: €20. A monthly limit of 6%: €120.", "Ten losses at 1%%: €2,000 × 0.99¹⁰ = %s, down %s." % (eur(ACC * 0.99 ** 10), pc((1 - 0.99 ** 10) * 100)),
         "Ten losses at 5%%: €2,000 × 0.95¹⁰ = %s, down %s, and you’d need +%s to get back." % (eur(ACC * 0.95 ** 10), pc((1 - 0.95 ** 10) * 100), pc((1 / 0.95 ** 10 - 1) * 100, 0)),
         "The rule most people break is the monthly limit, right after a loss. What stops you: writing it on the card next to the screen (X10), and closing the platform when it’s hit."]}],
-  thread={"b": "X01 · a €2,000 pot, apart from your FIRE money", "n": "X07 · every trade’s size comes from the €20 you set here"},
+  thread={"b": "X01 · a €2,000 pot you can afford to lose", "n": "X07 · every trade’s size comes from the €20 you set here"},
   rtask="A €10,000 account: your two rules in euros, and what ten losses leave at 1% and at 5%.",
   rneed=[{"k": "Account", "v": "€10,000"}],
   rkey=[{"t": "Short answer", "l": ["1% is €100 a trade; a 6% monthly limit is €600.", "Ten losses: %s at 1%%, %s at 5%%." % (eur(10000 * 0.99 ** 10), eur(10000 * 0.95 ** 10))]}])
