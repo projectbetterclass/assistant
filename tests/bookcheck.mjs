@@ -9,9 +9,12 @@ for (const w of [402, 900]) {
   const { page, errors, ctx } = await openPage(browser, { width: w, time: T });
   const card = await txt(page, '.nowc-card[data-gid="goal_read"]');
   check(`${w} home card names the book and chapter`, /Atomic Habits · chapter note 1 of 7/.test(card) && /Tiny gains compound/.test(card), card.slice(0, 160));
+  const segs = () => page.$$eval('.nowc-card[data-gid="goal_read"] .bp-s', es => es.map(e => e.classList.contains("is-done") ? "d" : e.classList.contains("is-cur") ? "c" : "-").join(""));
+  check(`${w} the whole book: 7 parts, none done, this one outlined`, (await segs()) === "c------" && /0 of 7 done · 0%/.test(card), (await segs()) + " " + card.slice(0, 160));
   check(`${w} home card says when`, /After I get home · (\d+ of )?\d+ min/i.test(card), card.slice(0, 60));
   await page.click('.nowc-card[data-gid="goal_read"] [data-action="cur-start"]'); await page.clock.runFor(80);
   const ses = await txt(page, ".ses"), now = await txt(page, ".now-active");
+  check(`${w} the sitting shows the whole book too`, /Atomic Habits · chapter note 1 of 7/.test(await txt(page, ".ses-brief .bp")) && (await page.$$(".ses-brief .bp-s")).length === 7, await txt(page, ".ses-brief"));
   check(`${w} the sitting is the chapter, with questions`, /A01 · Tiny gains compound/.test(now) && /Atomic Habits, Intro–Ch\. 1/.test(ses) && !!(await page.$(".ses-quiz")), now.slice(0, 160));
   check(`${w} no action to check yet`, !(await page.$(".act-box")));
   check(`${w} its card says it\u2019s running, with Stop`, /Running now/i.test(await txt(page, '.nowc-card[data-gid="goal_read"]')) && !!(await page.$('.nowc-card[data-gid="goal_read"] [data-action="stop"]')));
@@ -19,6 +22,7 @@ for (const w of [402, 900]) {
   for (const i of [1, 2, 3]) { await page.click(`.qz-q:nth-child(${i}) .qz-o >> nth=0`); await page.clock.runFor(30); }
   await page.click(".qz-end .btn"); await page.clock.runFor(200);
   const card2 = await txt(page, '.nowc-card[data-gid="goal_read"]');
+  check(`${w} the whole book after one chapter: 1 of 7 done, the next outlined`, (await segs()) === "dc-----" && /1 of 7 done · 14%/.test(card2), (await segs()) + " " + card2.slice(0, 200));
   check(`${w} next chapter, and no action to carry from a chapter with questions`, /chapter note 2 of 7/.test(card2) && !/Last time’s action/.test(card2), card2.slice(0, 220));
   check(`${w} no sideways scroll`, await noHScroll(page));
   check(`${w} no errors`, errors.length === 0, errors.join(" | "));

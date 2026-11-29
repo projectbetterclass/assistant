@@ -545,6 +545,15 @@ h1,h2,h3{margin:0;font-family:var(--font-display);font-weight:600;text-wrap:bala
 .qz-score{font-size:16px}
 .qz-score b{font-family:var(--font-mono)}
 .qz-btns{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:12px}
+.bp{display:flex;flex-direction:column;gap:6px;margin:2px 0 4px}
+.bp-h{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:2px 10px;font-size:12.5px;line-height:1.35;color:var(--muted)}
+.bp-h b{color:var(--ink);font-weight:600}
+.bp-t{min-width:0}
+.bp-n{font-family:var(--font-mono);font-size:11.5px;font-variant-numeric:tabular-nums}
+.bp-bar{display:flex;gap:3px}
+.bp-s{flex:1 1 0;min-width:4px;height:7px;border-radius:99px;background:var(--surface-2);border:1px solid var(--line-strong)}
+.bp-s.is-done{background:var(--good);border-color:var(--good)}
+.bp-s.is-cur{background:var(--accent-soft);border-color:var(--accent)}
 .ar-books{display:flex;flex-direction:column;gap:6px}
 .ar-books-h{font-size:11px;font-weight:700;letter-spacing:.07em;text-transform:uppercase;color:var(--muted)}
 .ar-books ul{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:5px}
@@ -2687,6 +2696,12 @@ button.step-name:hover .step-nm{color:var(--accent)}
     READ_CURRICULUM.lessons.forEach(function(l){if(!isBook(l))return;if(!by[l.rung]){by[l.rung]={name:l.rung,all:0,d:0};order.push(by[l.rung]);}by[l.rung].all++;if(done[l.id])by[l.rung].d++;});
     return order;
   }
+  function bookProg(g,l){   // the whole book: one segment per chapter note, the done ones filled, this one outlined
+    var same=READ_CURRICULUM.lessons.filter(function(y){return y.rung===l.rung;}),done=currDone(g),k=same.indexOf(l),nd=same.filter(function(y){return done[y.id];}).length;
+    return '<div class="bp"><div class="bp-h"><span class="bp-t"><b>'+esc(l.co||l.rung)+'</b> · chapter note '+(k+1)+' of '+same.length+'</span>'+
+      '<span class="bp-n">'+(nd===same.length?'finished ✓':nd+' of '+same.length+' done · '+Math.round(nd/same.length*100)+'%')+'</span></div>'+
+      '<div class="bp-bar" aria-hidden="true">'+same.map(function(y){return '<i class="bp-s'+(done[y.id]?' is-done':y===l?' is-cur':'')+'" title="'+esc(y.stage_name||"")+'"></i>';}).join("")+'</div></div>';
+  }
   function bookList(shelf,cur,bf){
     return '<div class="ar-books"><div class="ar-books-h">Your books · '+bf.n+' of '+bf.of+' finished</div><ul>'+shelf.map(function(b){
       var c=b.name===cur?" is-cur":(b.d===b.all?" is-done":"");
@@ -2862,7 +2877,6 @@ button.step-name:hover .step-nm{color:var(--accent)}
       :bk?(p.n>1&&p.k<2?"the idea in one line. Next time: write it from memory and pick tomorrow’s action.":"the chapter in your own words, and one action for tomorrow.")
       :(p.n>1&&p.k<2?"the idea in one line. Next time: "+gist:"your answer, checked against a good one.");
     var chips=(l?'<span class="nowc-chip is-id">'+esc(lessonN(l))+'</span>':'')+(cg&&cg!==g?'<span class="nowc-chip">'+esc(roundLabel(cg))+'</span>':'');
-    if(bk){var same=READ_CURRICULUM.lessons.filter(function(y){return y.rung===l.rung;});chips+='<span class="nowc-chip">'+esc(l.co)+' · chapter note '+(same.indexOf(l)+1)+' of '+same.length+'</span>';}
     chips+='<span class="nowc-chip">'+esc(part)+'</span>';
     var cy=bk&&bookAct(cg,l),act=cy&&cy.did==null?'<div class="nowc-act">Last time’s action: “'+esc(cy.q)+'”. You’ll say whether you did it when you start.</div>':'';
     var meta=x.ok?'✓ done · '+x.m+' min':(when?esc(when)+' · ':'')+(x.on?'running · ':'')+(x.m>0?x.m+' of '+x.T:x.T)+' min';
@@ -2874,7 +2888,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
     return '<article class="nowc-card'+(x.ok?' is-done':'')+(x.on?' is-on':'')+(next&&!x.on?' is-next':'')+'" data-gid="'+g.id+'" data-name="'+esc(name)+'">'+
       '<div class="nowc-eye"><span class="nowc-k">'+esc(eye)+'</span><span class="nowc-m">'+meta+'</span></div>'+
       '<h3 class="nowc-t">'+esc(l?l.concept:"Your own time, on the clock")+'</h3>'+
-      '<div class="nowc-chips">'+chips+'</div>'+
+      '<div class="nowc-chips">'+chips+'</div>'+(bk?bookProg(cg,l):'')+
       (x.ok?'<p class="nowc-p is-end"><b>Next time:</b> '+esc(l?l.concept+" · "+part.toLowerCase():"the clock again")+'</p>'
         :'<p class="nowc-p"><b>Today:</b> '+esc(cap(today))+'</p><p class="nowc-p is-end"><b>You end with:</b> '+esc(end)+'</p>')+
       act+(!x.ok&&!x.on&&x.m===0&&missedYesterday(g)?'<div class="nowc-tag">Missed yesterday · don’t miss twice</div>':'')+
@@ -3353,7 +3367,7 @@ button.step-name:hover .step-nm{color:var(--accent)}
     var d=s.d,qz=d.qz||[],Q=l.quiz,n=Q.length,st=rev?1:(s.stage===1?1:0),RD=REV_DAYS||{nailed:10,shaky:3};
     var got=Q.filter(function(q,i){return qz[i]!=null;}).length,right=Q.filter(function(q,i){return qz[i]===q.a;}).length;
     var head='<div class="ses-brief"><div class="ses-q"><b>'+(rev?"Revisit":"Today’s sitting")+'</b><span class="ses-co">'+esc(l.rung)+', '+esc(l.stage_name)+'</span></div>'+
-      '<p class="qz-plan">'+(rev?'The same '+n+' questions as last time, without the notes. What’s still there?':esc(l.task||('Listen to '+l.stage_name+' of the audiobook, with the map below in mind, then answer '+n+' quick questions. Nothing to write.')))+'</p></div>';
+      (rev?'':bookProg(g,l))+'<p class="qz-plan">'+(rev?'The same '+n+' questions as last time, without the notes. What’s still there?':esc(l.task||('Listen to '+l.stage_name+' of the audiobook, with the map below in mind, then answer '+n+' quick questions. Nothing to write.')))+'</p></div>';
     var pills=rev?'':'<div class="ses-pills"><button class="ses-pill'+(st===0?' on':' done')+'" data-action="ses-stage" data-i="0" type="button" aria-pressed="'+(st===0)+'">1 Listen</button>'+
       '<button class="ses-pill'+(st===1?' on':'')+'" data-action="ses-stage" data-i="1" type="button" aria-pressed="'+(st===1)+'">2 Questions</button></div>';
     var body;
