@@ -23,6 +23,7 @@ const saved = page => page.evaluate(() => { const h = window.__pub[window.__pub.
   const brief = await txt(page, ".ses-brief");
   check("the brief: listen to the part, then 3 questions, nothing to write", /Listen to Intro–Ch\. 1 of the audiobook, with the map below in mind, then answer 3 quick questions\. Nothing to write\./.test(brief), brief);
   check("two steps: Listen, Questions", (await page.$$eval(".ses-quiz .ses-pill", es => es.map(e => e.innerText.trim()))).join("|") === "1 Listen|2 Questions");
+  check("step 1: the chapter in real life, two examples with their videos", /In real life/i.test(await txt(page, ".ses-quiz .ex-box")) && (await page.$$(".ses-quiz .ex-i")).length === 2 && (await page.$$('.ses-quiz .ex-a[href^="https://www.youtube.com/watch?v="]')).length === 2, await txt(page, ".ses-quiz .ex-box"));
   check("step 1 has the chapter's map", /The map, before you press play/.test(await txt(page, ".ses-quiz")) && !(await page.$("#ses-guess")) && !(await page.$("#ses-answer")));
   await page.click('.qz-btns [data-action="ses-stage"][data-i="1"]'); await page.clock.runFor(40);
   check("3 questions, 3 options each", (await page.$$(".qz-q")).length === 3 && (await page.$$(".qz-q .qz-o")).length === 9);

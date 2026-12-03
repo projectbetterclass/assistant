@@ -1,0 +1,30 @@
+{
+  "_about": "Real-life examples of each book chapter's ideas, from the youtube-digest video library: someone describing what they actually did. Written in my words, each with the video and roughly where in it. Shown in the chapter's sitting under the map. Found with a script that searches every transcript for the chapter's ideas, then read by hand.",
+  "A01": [
+    {"who": "Sharran Srivatsaa, on Leila Hormozi’s channel", "what": "Finds “1% better every day” too vague to act on, so every night asks one question instead: what is one thing I can do tomorrow to make it better than today? Didn’t work out today, so work out tomorrow; didn’t make an offer, so make one. A system you can run every day, not a score to chase.", "title": "The Billionaire Blueprint for Success", "url": "https://www.youtube.com/watch?v=kZC0J3NVtb4", "where": "about a third in"},
+    {"who": "Alex Hormozi", "what": "Stopped letting the team change direction every couple of weeks: “1% better every day, rather than 1% better for two weeks and then change everything.” The gains only compound if you keep the same system long enough.", "title": "A Hard Learned Lesson", "url": "https://www.youtube.com/watch?v=5Kt-EYieNko", "where": "near the end"}
+  ],
+  "A02": [
+    {"who": "Alex Hormozi", "what": "Told people “I’m bad at math” until 25, and so studied it less. Then decided not to be, stopped using a calculator, and kept practising. On the GMAT the maths score matched the verbal one. “The labels change our behaviour more than we change the labels.”", "title": "Brutally Honest Advice to my Poorer Younger Self", "url": "https://www.youtube.com/watch?v=DiQ3N8F1Hl8", "where": "near the end"},
+    {"who": "Leila Hormozi", "what": "Breaks every goal into one small step a day, so that each day adds up to “I’m the kind of person who keeps their word.” Trying to lose 5 pounds after too much ice cream, the next step isn’t “no dessert tomorrow” but “one chocolate tomorrow”: a vote small enough to cast.", "title": "Give me 15 Minutes and I’ll Make you Dangerously Confident", "url": "https://www.youtube.com/watch?v=7e6RSGdvHD8", "where": "about two-thirds in"}
+  ],
+  "A03": [
+    {"who": "Leila Hormozi", "what": "Has laid out the next day’s clothes every night for 12 years. “It’s not that I’m smarter or have more willpower… I just see it and then I go do it.” Even “lay out my clothes” and “pack my bag” go in the calendar, so the reminder finds Leila, not the other way round.", "title": "How to Effortlessly Reinvent Yourself", "url": "https://www.youtube.com/watch?v=MWor9N8bX9U", "where": "about a third in"},
+    {"who": "Leila Hormozi", "what": "The biggest change to the work space: the phone stays in a different room. If it’s within reach, you reach for it. For social apps, a timer caps each one at 15 minutes a day.", "title": "Learn These 5 Skills or Stay BROKE", "url": "https://www.youtube.com/watch?v=_k7IuTh71k8", "where": "near the start"}
+  ],
+  "A04": [
+    {"who": "Leila Hormozi", "what": "Training for a fitness contest while old friends talked the dream down, Leila found new ones: people to practise posing with, who shared meal-prep recipes. “I had been in an environment where everyone made it harder… now my friends made it easier for me to be who I wanted to be.”", "title": "Unexpected Business Skills I Learned from a Fitness Contest", "url": "https://www.youtube.com/watch?v=xLuzt9yiNhQ", "where": "about a third in"}
+  ],
+  "A05": [
+    {"who": "Alex Hormozi", "what": "“Automate investments, frictionalise spending.” Invest a set share of pay (15% of pre-tax income) off the top, before anything else, so saving and investing take no effort and spending takes some. The automatic transfer in your FIRE plan is the same move.", "title": "If You Have Less Than $10,000 Saved. Please Watch This Video…", "url": "https://www.youtube.com/watch?v=ymFWgFiKUvM", "where": "about three-quarters in"},
+    {"who": "Chris Raroque, who builds apps", "what": "40% of people who downloaded the calorie app deleted it at the sign-up screen. Adding Google and Apple sign-in, one tap instead of a form, took sign-ups from 60% of downloads to 100%. Cutting friction works on customers too.", "title": "How To Build An App In 2026 (Complete Guide)", "url": "https://www.youtube.com/watch?v=cXIWx1eYA9w", "where": "in the analytics part"}
+  ],
+  "A06": [
+    {"who": "Leila Hormozi", "what": "At 18, Leila was 100 pounds overweight. Losing it meant tracking the inputs, not the scale: every meal in MyFitnessPal and every day’s steps on the phone. Nobody noticed for years, until the result showed: “outwork their doubts with consistency.”", "title": "How to Achieve Anything", "url": "https://www.youtube.com/watch?v=l5WjRPQjbVo", "where": "about a third in"},
+    {"who": "Dr. K (Alok Kanojia), a psychiatrist", "what": "Tells patients they can’t be sober for a year: they can only be sober for a day, and if they do that 365 days in a row, they’ll have been sober for a year. Judge the day, not the year: one dot at a time.", "title": "Dr. Kanojia’s Take on Quitting Cold Turkey", "url": "https://www.youtube.com/watch?v=41YbGBZkaDk", "where": "about halfway"}
+  ],
+  "A07": [
+    {"who": "Alex Hormozi", "what": "Has made about 5,000 ads this year, and has recorded ads every week for 14 years: to pay rent, then payroll. Not out of passion for ads. “Learn to be consistent after something gets boring, because that’s where people fall off. Not where it gets hard.”", "title": "If you’re ambitious but inconsistent, please watch this", "url": "https://www.youtube.com/watch?v=UDBkiBnMrHs", "where": "about 40% in"},
+    {"who": "Marcos, a ghostwriter, on Starter Story", "what": "An introvert who first tried sales, video and streaming, then built a $1M-a-year ghostwriting business on writing instead. Advice to a younger self: play to your strengths and stick to one thing. “I would have succeeded five years earlier.”", "title": "I Make $1M/Year As An Introvert", "url": "https://www.youtube.com/watch?v=trNGj1BN1GU", "where": "near the end"}
+  ]
+}

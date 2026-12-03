@@ -159,6 +159,7 @@ POD = {"O01": ("Part 1 (episode 579), then Part 2 up to 16:37", "1"),
        "W04": ("Part 5 (episode 942)", "5"), "W05": ("Part 6 (episode 943)", "6"), "W06": ("Part 7 (episode 944)", "7"),
        "W07": ("Parts 8 and 9 (episodes 945 and 946)", "8")}
 import random
+REAL = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "book-examples.json"), encoding="utf-8")).items() if not k.startswith("_")}
 QUIZ = {k: v for k, v in json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "book-quiz.json"), encoding="utf-8")).items() if not k.startswith("_")}
 def quiz_for(lid):
     out = []
@@ -220,6 +221,9 @@ for book, letter, desc in BOOKS_IN_ORDER:
                    read=[("Listen: %s %s, free in The Game podcast" % (SERIES[letter], pod[0])) if pod else "Listen: %s, %s, in the audiobook" % (book, part), "Or read: the chapter note, under ‘Can’t listen now?’ in step 2"])
         if QUIZ.get(lid):
             les["quiz"] = quiz_for(lid); les["rtask"] = "The same %d questions, without the notes." % len(QUIZ[lid])
+        if REAL.get(lid):
+            for e in REAL[lid]: assert e["who"] and e["what"] and e["url"].startswith("https://www.youtube.com/watch?v=") and e["title"], (lid, e)
+            les["real"] = REAL[lid]
         if i: les["thread"]["b"] = "%s%02d · %s" % (letter, ns[i - 1][0] % 100, plain(ns[i - 1][1]["title"]))
         elif BOOK_L: les["thread"]["b"] = "the previous book, %s" % BOOK_L[-1]["co"]
         BOOK_L.append(les)
