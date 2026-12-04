@@ -73,7 +73,8 @@ const saved = page => page.evaluate(() => { const h = window.__pub[window.__pub.
     await fire(page, "cur-start", "goal_read", lid);
     const brief = await txt(page, ".ses-brief");
     check(`${lid}: listen, then 3 questions`, !!(await page.$(".ses-quiz")) && /then answer 3 quick questions\. Nothing to write\./.test(brief), brief.slice(0, 200));
-    check(`${lid}: the chapter in real life, with its videos`, (await page.$$(".ses-quiz .ex-i")).length >= 1 && (await page.$$(".ses-quiz .ex-i")).length === (await page.$$('.ses-quiz .ex-a[href^="https://www.youtube.com/watch?v="]')).length);
+    const exA = await page.$$eval(".ses-quiz .ex-a", es => es.map(e => [e.getAttribute("href"), e.innerText.trim()]));
+    check(`${lid}: the chapter in real life, a video and a read`, exA.length >= 2 && exA.some(([h, t]) => h.startsWith("https://www.youtube.com/watch?v=") && t.startsWith("Watch:")) && exA.some(([h, t]) => !h.includes("youtube.com") && h.startsWith("https://") && t.startsWith("Read:")), JSON.stringify(exA));
     await page.click('.qz-btns [data-action="ses-stage"][data-i="1"]'); await page.clock.runFor(40);
     check(`${lid}: its own questions`, (await page.$$(".qz-q")).length === 3 && (await txt(page, ".qz-q:nth-child(1) .qz-t")) === QUIZ[lid][0].q);
     for (const i of [0, 1, 2]) await pick(page, i, true, lid);

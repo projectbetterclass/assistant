@@ -222,7 +222,7 @@ for book, letter, desc in BOOKS_IN_ORDER:
         if QUIZ.get(lid):
             les["quiz"] = quiz_for(lid); les["rtask"] = "The same %d questions, without the notes." % len(QUIZ[lid])
         if REAL.get(lid):
-            for e in REAL[lid]: assert e["who"] and e["what"] and e["url"].startswith("https://www.youtube.com/watch?v=") and e["title"], (lid, e)
+            for e in REAL[lid]: assert e["who"] and e["what"] and e["url"].startswith("https://") and e["title"], (lid, e)
             les["real"] = REAL[lid]
         if i: les["thread"]["b"] = "%s%02d · %s" % (letter, ns[i - 1][0] % 100, plain(ns[i - 1][1]["title"]))
         elif BOOK_L: les["thread"]["b"] = "the previous book, %s" % BOOK_L[-1]["co"]
